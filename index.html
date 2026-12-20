@@ -1,430 +1,851 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shaifali Vashistha</title>
-  <meta name="description" content="Personal portfolio of Shaifali Vashistha — Product Design & Management, Data Science, Technology and Creativity.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaifali Vashistha: product management portfolio</title>
+<meta name="description" content="Product management portfolio of Shaifali Vashistha, MTech student in Product Design and Management at IIIT Hyderabad. Case studies with small interactive demos: a Hinglish deadline tracker, peer academic support, rural health follow-up and a creator-brand marketplace.">
+<meta property="og:title" content="Shaifali Vashistha: product management portfolio">
+<meta property="og:description" content="I work out who is stuck, decide what to leave out, and build the first version to test it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2F4858">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315233B'/%3E%3Cpath d='M7 18h18' stroke='%23C8372B' stroke-width='3'/%3E%3Ctext x='16' y='14' font-family='Arial' font-weight='700' font-size='11' fill='%23F2F4F7' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Placeholders in [square brackets] are highlighted pink. Search this file for class="todo" and fix each one before deploying. -->
+<style>
+:root{--paper:#F2F4F7;--surface:#FFFFFF;--ink:#15233B;--slate:#566377;--rule:#D3DAE3;--pen:#C8372B;--mark:#FFD3E6;--markline:#D6246E;--soft:#9AA6B6;
+--sans:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+--serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;--wrap:1120px}
+.t-radar{--th:#0F6B5A;--th-ink:#FFFFFF;--th-soft:#E2F2EE;--th-mid:#86C9BA}
+.t-duck{--th:#F2B705;--th-ink:#15233B;--th-soft:#FFF4CC;--th-mid:#F6D260}
+.t-fua{--th:#1F4FD1;--th-ink:#FFFFFF;--th-soft:#E3EAFB;--th-mid:#93AAF0}
+.t-wi{--th:#6B35E0;--th-ink:#FFFFFF;--th-soft:#EDE5FC;--th-mid:#B79BF2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,.sans,dt,summary,.cap,nav,button,label,figcaption{font-family:var(--sans)}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button{font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:60}
+.skip:focus{left:8px}
+.todo{background:var(--mark);outline:1.5px dashed var(--markline);outline-offset:1px;border-radius:1px}
+a.todo{color:var(--ink)}
+#progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--pen);z-index:50}
 
-  <!-- Google Fonts: Fraunces (display serif), Work Sans (body), IBM Plex Mono (labels/tags) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(242,244,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px}
+.brand{font-family:var(--sans);font-weight:700;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;min-width:0;font-size:.95rem;font-weight:500;scrollbar-width:none;align-items:center}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;white-space:nowrap;padding:6px 10px;color:var(--slate);border-radius:99px}
+nav a:hover{color:var(--ink);background:#E4E8EE}
+nav a.on{color:var(--paper);background:var(--ink)}
+nav a.cta{border:1px solid var(--ink);color:var(--ink);margin-left:6px}
 
-  <link rel="stylesheet" href="style.css">
+/* hero */
+.hero{position:relative;padding:clamp(40px,7vw,84px) 0 clamp(44px,6vw,72px);background-image:radial-gradient(circle,#CBD3DE 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:start}
+.sub{font-family:var(--sans);color:var(--slate);font-size:1rem;margin-bottom:22px}
+h1{font-weight:700;font-size:clamp(2.1rem,4.7vw,3.55rem);line-height:1.04;letter-spacing:-.028em;max-width:15ch;margin-bottom:26px;font-variation-settings:"opsz" 72}
+.bio{max-width:58ch;margin-bottom:24px}
+.links{display:flex;flex-wrap:wrap;gap:10px 12px;font-family:var(--sans);font-weight:600;margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:9px 16px;border-radius:99px;text-decoration:none;background:transparent;cursor:pointer;font-weight:600}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.pill.solid{background:var(--ink);color:var(--paper)}
+.pill.solid:hover{background:#2A3E60}
+a.pill.todo{outline-offset:2px}
+.avail{font-family:var(--sans);font-size:.98rem;color:var(--slate);max-width:52ch}
+.ledger{background:var(--surface);border:1px solid var(--ink);padding:clamp(18px,3vw,26px);box-shadow:8px 8px 0 var(--ink)}
+.ledger h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.ledger .lsub{font-family:var(--sans);color:var(--slate);font-size:.95rem;margin:2px 0 10px}
+.ledger ul{list-style:none;padding:0}
+.ledger li{border-top:1px solid var(--rule)}
+.ledger li:first-child{border-top:1px solid var(--ink)}
+.lrow{width:100%;text-align:left;background:none;border:0;padding:13px 0;cursor:pointer;display:block}
+.lrow:hover .prod{color:var(--pen)}
+.lrow .prod{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;gap:10px}
+.lrow .prod i{font-style:normal;font-weight:500;color:var(--slate);font-size:.85rem}
+.cut{display:inline;font-weight:500;font-size:1.14rem;line-height:1.45;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 .72em/0% 3px;transition:background-size .55s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.is-cut .cut{background-size:100% 3px}
+.why{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;font-family:var(--serif)}
+.why>span{overflow:hidden;font-size:.95rem;line-height:1.5;color:var(--slate)}
+.is-cut .why{grid-template-rows:1fr}
+.is-cut .why>span{padding-top:6px}
+.ledger .hint{font-family:var(--sans);font-size:.85rem;color:var(--slate);margin-top:12px}
+@media (prefers-reduced-motion:reduce){.cut,.why{transition:none}}
+
+/* sections */
+section.block{padding:clamp(52px,7vw,92px) 0;border-top:1px solid var(--rule)}
+h2.sec{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700;letter-spacing:-.022em;line-height:1.08;margin-bottom:12px}
+.lede{max-width:60ch;color:var(--slate)}
+.sechead{margin-bottom:30px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{position:relative;text-align:left;background:var(--th);color:var(--th-ink);border:0;border-radius:6px;padding:26px 26px 22px;min-height:250px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:10px;transition:transform .22s ease,box-shadow .22s ease}
+.tile:hover{transform:translateY(-4px)}
+.tile[aria-selected="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.tile h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.tile p.o{font-family:var(--serif);font-size:1rem;line-height:1.45;max-width:30ch}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips li{font-family:var(--sans);font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid currentColor}
+.tile .open{font-family:var(--sans);font-weight:700;font-size:.95rem;margin-top:4px;text-decoration:underline;text-underline-offset:4px}
+.tile svg{position:absolute;right:-6px;top:10px;width:150px;height:150px;opacity:.5;pointer-events:none}
+.tile:hover svg .sweep,.tile[aria-selected="true"] svg .sweep{animation:sweep 3.2s linear infinite;transform-origin:75px 75px}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.tile:hover svg .bob,.tile[aria-selected="true"] svg .bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile svg *{animation:none!important}}
+
+/* case panel */
+.case{margin-top:36px}
+.case[hidden]{display:none}
+.chead{background:var(--th);color:var(--th-ink);border-radius:6px;padding:clamp(24px,4vw,44px)}
+.chead h3{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.028em;line-height:1.03;margin-bottom:12px}
+.chead .one{font-size:1.25rem;line-height:1.45;max-width:48ch;margin-bottom:26px}
+.nums{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid color-mix(in srgb,var(--th-ink) 40%,transparent)}
+.nums li{padding:16px 18px 2px 0}
+.nums li+li{padding-left:18px;border-left:1px solid color-mix(in srgb,var(--th-ink) 40%,transparent)}
+.nums .n{display:block;font-family:var(--sans);font-weight:700;font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.1}
+.nums .l{display:block;font-family:var(--sans);font-size:.9rem;line-height:1.35;margin-top:4px;opacity:.92}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;padding:26px 0 8px;max-width:960px}
+.meta dt{font-weight:700;font-size:.9rem;color:var(--slate);margin-bottom:2px}
+.meta dd{font-size:.98rem;line-height:1.5}
+.decision{background:var(--th-soft);border-left:6px solid var(--th);padding:20px 24px;margin:20px 0 28px;border-radius:0 6px 6px 0}
+.decision .cap{margin-bottom:4px}
+.decision p:last-child{font-size:1.22rem;line-height:1.5;max-width:62ch}
+.cap{font-weight:700;font-size:.9rem;color:var(--slate)}
+
+/* demo */
+.demo{background:var(--surface);border:2px solid var(--th);border-radius:6px;padding:clamp(16px,3vw,28px);margin:0 0 34px}
+.demo h4{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+.demo .dn{font-family:var(--sans);font-size:.9rem;color:var(--slate);margin-bottom:18px;max-width:70ch}
+.btn{font-family:var(--sans);font-weight:600;font-size:.95rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:9px 16px;border-radius:99px;cursor:pointer}
+.btn:hover{background:#2A3E60}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:14px;flex-wrap:wrap}
+.seg button{background:transparent;border:0;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pane{background:var(--th-soft);border-radius:6px;padding:14px 16px;min-height:100%}
+.pane h5{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.pane ul{list-style:none;padding:0}
+/* radar */
+.chat li{background:var(--surface);border-radius:10px 10px 10px 2px;padding:8px 12px;margin-bottom:8px;font-size:.98rem;line-height:1.4;opacity:.55;transition:opacity .3s,box-shadow .3s;position:relative}
+.chat li.done{opacity:1;box-shadow:0 0 0 2px var(--th)}
+.chat .who{display:block;font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--slate)}
+.chat .tag{display:none;font-family:var(--sans);font-size:.75rem;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:99px;background:var(--th);color:var(--th-ink)}
+.chat li.done .tag{display:table}
+.tag.rumour{background:#F2B705!important;color:#15233B!important}
+.tag.ign{background:var(--soft)!important;color:#fff!important}
+.ev{background:var(--surface);border-radius:6px;padding:8px 12px;margin-bottom:8px;font-family:var(--sans);font-size:.95rem;line-height:1.35}
+.ev b{display:block;font-weight:700}
+.ev .ln{display:block}
+.ev .sm{display:block;font-size:.82rem;color:var(--slate);margin-top:2px}
+.ev s{text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.ev.warn{border-left:5px solid #F2B705}
+.ev.bad{border-left:5px solid var(--pen)}
+.ev .flag{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:700;color:var(--pen)}
+.empty{font-family:var(--sans);font-size:.9rem;color:var(--slate)}
+/* duck */
+.duckgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;align-items:start}
+.pad{display:grid;gap:10px}
+.pad label{display:block;font-weight:700;font-size:.9rem}
+.pad textarea{display:block;width:100%;margin-top:4px;min-height:58px;resize:vertical;padding:9px 11px;border:1.5px solid var(--ink);border-radius:4px;font:inherit;font-size:.98rem;background:var(--paper);color:var(--ink)}
+.pad textarea:focus{background:#fff;outline:3px solid var(--th);outline-offset:1px}
+.duckside{background:var(--th-soft);border-radius:6px;padding:16px;text-align:center}
+.duckside svg{width:110px;height:110px}
+.bubble{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;margin-top:10px;font-family:var(--sans);font-size:.98rem;line-height:1.4;text-align:left}
+.bubble::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-7px;width:12px;height:12px;background:var(--surface);border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
+.pass{margin-top:12px;text-align:left}
+.pass[hidden]{display:none}
+.pass p{font-family:var(--sans);font-size:.9rem;margin-bottom:8px}
+.pass .seg{display:flex;border-radius:10px}
+.pass .seg button{flex:1;border-bottom:0}
+.sent{font-family:var(--sans);font-size:.9rem;margin-top:10px;font-weight:600}
+/* fua */
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:520px;margin:6px 0 12px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--th-mid);transition:background .35s,opacity .35s,transform .35s}
+.dots i.lost{background:var(--pen)}
+.dots i.med{background:#7A1C14}
+.dots.f-lost i.ok,.dots.f-med i.ok{opacity:.18}
+.dots.f-med i.lost{opacity:.35}
+.dots .kk{display:none}
+.dcap{font-family:var(--sans);font-size:.95rem;min-height:3.2em;max-width:60ch}
+.qlist{list-style:none;padding:0;display:grid;gap:6px}
+.qlist button{width:100%;text-align:left;background:var(--surface);border:1.5px solid transparent;border-radius:6px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.95rem}
+.qlist button[aria-pressed="true"]{border-color:var(--th);box-shadow:0 0 0 2px var(--th)}
+.qlist .sc{font-weight:700}
+.qlist .tier{font-size:.8rem;font-weight:700;grid-column:1/-1}
+.why2{background:var(--surface);border-radius:6px;padding:14px 16px;font-family:var(--sans);font-size:.95rem}
+.why2 ul{list-style:none;padding:0;margin:6px 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+.why2 li{background:var(--th-soft);border-radius:99px;padding:3px 10px;font-size:.86rem;font-weight:600}
+.why2 .act{font-weight:700;font-size:1.02rem}
+/* wi */
+.steps7{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps7 button{background:var(--surface);border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.88rem;cursor:pointer}
+.steps7 button[aria-pressed="true"]{background:var(--th);color:var(--th-ink);border-color:var(--th)}
+.steps7 button.past{background:var(--th-soft)}
+.stepinfo{background:var(--th-soft);border-radius:6px;padding:14px 16px;font-family:var(--sans);font-size:.98rem;line-height:1.45;margin-bottom:12px}
+.stepinfo b{display:block;font-size:1.1rem;margin-bottom:2px}
+.money{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.9rem;font-weight:700}
+.money span.p{padding:4px 12px;border-radius:99px;background:var(--rule);color:var(--slate)}
+.money span.p.on{background:var(--th);color:var(--th-ink)}
+.calc{margin-top:22px;padding-top:20px;border-top:1px dashed var(--soft)}
+.calc h5{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.ctl input[type=range]{width:100%;accent-color:var(--th)}
+.ctl label.chk{display:flex;justify-content:flex-start;gap:8px;align-items:center;font-weight:600;font-size:.92rem}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.outs div{background:var(--th-soft);border-radius:6px;padding:10px 12px;font-family:var(--sans)}
+.outs .k{display:block;font-size:.82rem;color:var(--slate);font-weight:600}
+.outs .v{display:block;font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+
+/* case body */
+.cbody{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:10px}
+.toc{position:sticky;top:78px;align-self:start;font-family:var(--sans);font-size:.92rem}
+.toc p{font-weight:700;color:var(--slate);margin-bottom:8px;font-size:.88rem}
+.toc ol{list-style:none;padding:0;border-left:2px solid var(--rule)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;color:var(--slate);line-height:1.3}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--th)}
+.spec section{padding:26px 0;border-bottom:1px solid var(--rule);scroll-margin-top:76px}
+.spec section:first-child{padding-top:6px}
+.spec h5{font-size:1.4rem;font-weight:700;letter-spacing:-.015em;margin-bottom:12px}
+.txt{max-width:66ch}
+.txt>*+*{margin-top:14px}
+.txt ul,.txt ol{padding-left:1.2em}
+.txt li+li{margin-top:8px}
+s{text-decoration-line:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2.5px}
+.steps ol{padding-left:0;list-style:none;counter-reset:s;border-left:2px solid var(--th)}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 20px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:-13px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--th);color:var(--th-ink);font-family:var(--sans);font-weight:700;font-size:.8rem;display:grid;place-items:center;line-height:1}
+.steps .cap,.leftout .cap{margin-bottom:8px}
+.leftout{background:var(--surface);border:1px solid var(--rule);padding:16px 20px;border-radius:6px}
+.leftout ul{list-style:none;padding:0}
+.leftout li{margin:0;padding:6px 0;border-top:1px solid var(--rule)}
+.leftout li:first-child{border-top:0}
+.leftout .why{display:inline;color:var(--slate);font-size:.95rem}
+figure.bars,figure.tbl{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 20px;margin-inline:0}
+figcaption{font-weight:700;font-size:.92rem;color:var(--slate);margin-bottom:10px}
+.brow{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr auto;gap:12px;align-items:center;padding:5px 0;font-family:var(--sans);font-size:.95rem}
+.btrack{display:block;height:10px;background:var(--rule);position:relative;border-radius:2px;overflow:hidden}
+.btrack i{display:block;height:100%;width:var(--w);background:var(--th)}
+.btrack.two{height:17px;background:transparent;overflow:visible}
+.btrack.two i{height:7px;position:absolute;left:0;border-radius:1px}
+.btrack.two .b0{top:0;background:var(--soft)}
+.btrack.two .b1{top:9px;background:var(--th)}
+.js .btrack i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .in .btrack i,.js .btrack.in i{transform:none}
+@media (prefers-reduced-motion:reduce){.js .btrack i{transform:none;transition:none}}
+.bval{font-weight:600;text-align:right;white-space:nowrap}
+.legend{font-family:var(--sans);font-size:.85rem;color:var(--slate);margin-top:8px!important;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.legend span{display:inline-block;width:14px;height:7px;margin-left:10px}
+.legend span:first-child{margin-left:0}
+.k0{background:var(--soft)}.k1{background:var(--th)}
+figure.tbl table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.95rem}
+figure.tbl th,figure.tbl td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--rule);vertical-align:top}
+figure.tbl thead th{border-top:0;color:var(--slate);font-size:.85rem}
+.visuals{list-style:none;padding:0!important}
+.visuals li{border:1.5px dashed var(--slate);padding:12px 14px;margin:0 0 10px!important;font-family:var(--sans);font-size:.95rem;background:var(--surface);border-radius:6px}
+
+/* other projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.filters button{background:transparent;border:1px solid var(--ink);border-radius:99px;padding:7px 15px;font-weight:600;font-size:.92rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proj{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--c,var(--ink));border-radius:4px;padding:18px 18px 20px;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(21,35,59,.5)}
+.proj[hidden]{display:none}
+.proj h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.proj .ctx{font-family:var(--sans);font-size:.9rem;color:var(--slate);margin:2px 0 8px}
+.proj p:last-child{font-size:.98rem;line-height:1.55}
+.proj .kind{display:inline-block;font-family:var(--sans);font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--paper);margin-bottom:8px}
+.proj.hl{box-shadow:0 0 0 3px var(--ink)}
+@media (prefers-reduced-motion:reduce){.proj{transition:none}}
+
+/* skills */
+.skillgrp{margin-top:22px}
+.skillgrp h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills button,.skills span{font-family:var(--sans);font-weight:600;font-size:.92rem;padding:6px 13px;border-radius:99px;border:1px solid var(--rule);background:var(--surface)}
+.skills button{cursor:pointer;border-color:var(--ink)}
+.skills button:hover{background:#E4E8EE}
+.skills button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.skills span{color:var(--slate)}
+.used{margin-top:24px;background:var(--surface);border:1px solid var(--ink);border-radius:6px;padding:16px 20px;font-family:var(--sans);min-height:92px}
+.used p{font-size:.95rem;color:var(--slate);margin-bottom:6px}
+.used ul{list-style:none;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.used a{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--paper);font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--ink)}
+.used a:hover{background:var(--ink);color:var(--paper)}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:26px 0 0;max-width:820px;border-left:2px solid var(--ink);margin-left:6px}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.tl li.now::before{background:var(--pen);border-color:var(--pen)}
+.tl .when{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--slate)}
+.tl h3{font-size:1.18rem;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.tl p{font-size:1rem;line-height:1.55;max-width:62ch;margin-top:2px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);padding:clamp(56px,9vw,104px) 0}
+.contact h2{font-size:clamp(1.9rem,4.6vw,3.3rem);font-weight:700;letter-spacing:-.028em;line-height:1.06;max-width:20ch;margin-bottom:16px}
+.contact p{max-width:52ch;color:#C9D2DF}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.contact .pill{border-color:var(--paper);color:var(--paper)}
+.contact .pill:hover{background:var(--paper);color:var(--ink)}
+.contact .pill.solid{background:var(--paper);color:var(--ink)}
+.contact .pill.solid:hover{background:#DCE3EE}
+.contact a.todo,.contact a.pill.todo{color:var(--ink);background:var(--mark)}
+.contact :focus-visible{outline-color:var(--paper)}
+.copied{font-family:var(--sans);font-size:.92rem;color:#C9D2DF;min-height:1.4em;margin-top:12px}
+footer{padding:28px 0 56px;font-size:.92rem;color:var(--slate)}
+footer p{max-width:74ch}
+#draftbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--mark);color:var(--ink);font-family:var(--sans);font-size:.92rem;padding:10px 16px;text-align:center;border-top:2px dashed var(--markline)}
+#draftbar[hidden]{display:none}
+
+@media (max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  body{font-size:17px}
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
+  h1{max-width:none}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{min-height:210px}
+  .cbody{grid-template-columns:minmax(0,1fr)}
+  .toc{position:sticky;top:58px;z-index:20;background:var(--paper);padding:8px 0;margin:0 calc(-1*clamp(20px,4vw,40px));padding-inline:clamp(20px,4vw,40px);border-bottom:1px solid var(--rule)}
+  .toc p{display:none}
+  .toc ol{display:flex;gap:4px;overflow-x:auto;border-left:0;scrollbar-width:none}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap;border:1px solid var(--rule);border-radius:99px;padding:5px 12px;margin:0}
+  .toc a.on{border-color:var(--th);background:var(--th);color:var(--th-ink)}
+  .spec section{scroll-margin-top:120px}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .nums li+li{padding-left:0;border-left:0;border-top:1px solid color-mix(in srgb,var(--th-ink) 40%,transparent)}
+  .nums li{padding:12px 0 4px}
+  .two,.duckgrid,.crow{grid-template-columns:minmax(0,1fr)}
+  .outs{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .brow{grid-template-columns:minmax(0,92px) minmax(0,1fr) auto;gap:8px;font-size:.88rem}
+  .tile svg{width:120px;height:120px}
+  .ledger{box-shadow:5px 5px 0 var(--ink)}
+}
+
+/* ===== v3: notebook identity ===== */
+:root{--paper:#EEEBE2;--surface:#FBFAF6;--ink:#232323;--slate:#55554E;--rule:#CFC8B2;--soft:#9C9684;--pen:#B5382B;--indigo:#2F4858;--sage:#5B7A5E;--ochre:#C08A28;
+--sans:"Work Sans","Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;--serif:"Work Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono","Courier New",monospace}
+.t-radar{--th:#2F5D50;--th-ink:#FFFFFF;--th-soft:#E1EAE4;--th-mid:#8FB3A4}
+.t-duck{--th:#D9A441;--th-ink:#232323;--th-soft:#F6EBCF;--th-mid:#E6C27A}
+.t-fua{--th:#2F4858;--th-ink:#FFFFFF;--th-soft:#DDE5EA;--th-mid:#86A0B0}
+.t-wi{--th:#6B3F5C;--th-ink:#FFFFFF;--th-soft:#EADFE6;--th-mid:#B58BA5}
+body{font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-optical-sizing:auto}
+h2.sec{font-weight:600;letter-spacing:-.015em}
+.top{background:rgba(238,235,226,.93)}
+nav a:hover{background:#E2DDCD}
+nav a.on,.pill.solid,.btn,.seg button[aria-pressed="true"],.filters button[aria-pressed="true"],.skills button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.pill,.btn.ghost,.filters button,.seg,.skills button,nav a.cta{border-color:var(--indigo)}
+.pill:hover,.btn.ghost:hover{background:var(--indigo);color:#fff}
+.pill.solid:hover,.btn:hover{background:#243845}
+.skills button:hover{background:#E2DDCD}
+.hero{background-image:radial-gradient(circle,#CBC4AD 1.2px,transparent 1.3px);padding-top:clamp(34px,5vw,64px)}
+.idrow{display:flex;align-items:center;gap:clamp(18px,3vw,32px);margin-bottom:26px}
+.photo-frame{position:relative;flex:none;width:clamp(112px,15vw,160px);aspect-ratio:1;transform:rotate(-2.5deg);margin:0}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;border:5px solid var(--surface);box-shadow:0 3px 14px -6px rgba(35,35,35,.45);background:var(--surface)}
+.tape{position:absolute;top:-11px;left:50%;width:58px;height:20px;background:var(--ochre);opacity:.6;transform:translateX(-50%) rotate(-3deg);z-index:2}
+.idrow .sub{margin:0 0 4px}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);max-width:none;margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.02}
+.lead{font-family:var(--display);font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.28;letter-spacing:-.01em;max-width:34ch;margin-bottom:20px;font-weight:500}
+.bio{font-size:1rem}
+.ledger{background:var(--surface);border-color:var(--ink);box-shadow:8px 8px 0 var(--indigo)}
+.ledger h2{font-weight:600}
+.tile{border-radius:3px;font-family:var(--sans)}
+.tile h3{font-weight:600}
+.tile p.o{font-family:var(--display);font-size:1.12rem;line-height:1.3}
+.tile[aria-selected="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--indigo)}
+.chead,.decision,.demo,.proj,.pane,figure.bars,figure.tbl,.leftout,.used,.visuals li,.ev,.chat li{border-radius:3px}
+.chead h3{font-weight:600}
+.nums .n{font-family:var(--display);font-weight:600}
+.spec h5,.demo h4{font-family:var(--display);font-weight:600}
+.proj h3{font-weight:600}
+.proj{background:var(--surface)}
+.contact{background:var(--indigo)}
+.contact h2{font-weight:600}
+.contact .pill.solid{background:var(--paper);color:var(--indigo)}
+.contact p,.copied{color:#D3DCE2}
+mark,.ach-mark{font-family:var(--mono);font-weight:500;color:var(--indigo);font-size:.92em}
+
+/* about + education */
+.abgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.abtext p+p{margin-top:14px}
+.abtext{max-width:62ch}
+.qs{list-style:none;padding:0;margin:14px 0;border-left:3px solid var(--sage);padding-left:18px}
+.qs li{font-family:var(--display);font-style:italic;font-size:1.18rem;line-height:1.5;color:var(--slate)}
+.side h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+.edu{list-style:none;padding:0;margin:0 0 30px}
+.edu li{border-left:2px solid var(--indigo);padding:0 0 18px 16px}
+.edu h4{font-size:1.02rem;font-weight:700}
+.edu .w{font-size:.95rem;color:var(--sage);font-weight:500}
+.edu .d{font-family:var(--mono);font-size:.78rem;color:var(--slate);display:block;margin-top:2px}
+.edu p{font-size:.95rem;color:var(--slate);margin-top:6px}
+.ach{list-style:none;padding:0;margin:0}
+.ach li{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dashed var(--rule);font-size:.95rem}
+.ach li:first-child{border-top:0}
+.achnote{font-size:.9rem;color:var(--slate);margin-top:12px}
+/* experience */
+.xp{list-style:none;padding:0;margin:0;max-width:780px;display:grid;gap:28px}
+.xp li{border-left:2px solid var(--indigo);padding-left:20px}
+.xp .row1{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.xp h3{font-size:1.2rem;font-weight:600}
+.xp .d{font-family:var(--mono);font-size:.78rem;color:var(--slate)}
+.xp .org{color:var(--sage);font-weight:500;font-size:.95rem;margin:2px 0 8px}
+.xp ul{list-style:none;padding:0}
+.xp ul li{border:0;padding:0 0 0 16px;position:relative;margin:0 0 5px;color:var(--slate);font-size:.98rem}
+.xp ul li::before{content:"\2013";position:absolute;left:0;color:var(--sage)}
+/* beyond work */
+.hob{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;max-width:900px}
+.hob li{border-top:1px dashed var(--soft);padding-top:12px}
+.hob b{font-family:var(--display);font-size:1.08rem;font-weight:600;display:block;margin-bottom:2px}
+.hob span{color:var(--slate);font-size:.97rem}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+.gal button{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.gal figure{margin:0;position:relative}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;border:5px solid var(--surface);box-shadow:0 3px 14px -8px rgba(35,35,35,.5);background:var(--surface)}
+.gal figure:nth-child(odd){transform:rotate(-1deg)}
+.gal figure:nth-child(even){transform:rotate(.9deg)}
+.gal figure:nth-child(3n){transform:rotate(-.4deg)}
+.gal .tape{top:-9px;width:44px;height:16px}
+.gal button:hover img{box-shadow:0 8px 20px -8px rgba(35,35,35,.55)}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);width:96vw;overflow:visible}
+dialog#lb::backdrop{background:rgba(25,28,30,.82)}
+#lb .in2{position:relative;background:var(--surface);padding:12px;border-radius:3px;text-align:center}
+#lb img{display:block;max-width:100%;max-height:76vh;margin:0 auto;object-fit:contain}
+#lb p{font-family:var(--sans);font-size:.95rem;margin:10px 0 2px;color:var(--slate)}
+#lb .ctl2{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+#lb button{font-family:var(--sans);font-weight:600;background:var(--indigo);color:#fff;border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+#lb .x{position:absolute;right:8px;top:8px;z-index:2}
+@media (max-width:860px){
+  .abgrid{grid-template-columns:minmax(0,1fr)}
+  .hob{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .idrow{align-items:flex-start}
+  .ach li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.idrow{flex-direction:column;align-items:flex-start;gap:18px}.photo-frame{width:132px}.gal{gap:18px 12px}}
+@media (prefers-reduced-motion:reduce){.gal figure{transform:none!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to case studies</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Shaifali Vashistha</a>
+  <nav aria-label="Sections"><a href="#work">Case studies</a><a href="#other">Other work</a><a href="#toolkit">Toolkit</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#beyond">Beyond work</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
 
-  <!-- ============ NAVIGATION ============ -->
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-brand">S. Vashistha</a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">&#9776;</label>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#interests">Interests</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#hobbies">Hobbies</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<main id="top">
+<section class="hero"><div class="wrap"><div class="grid">
+  <div>
+    <div class="idrow">
+      <figure class="photo-frame"><span class="tape" aria-hidden="true"></span><img src="images/profile.jpeg" width="560" height="560" alt="Shaifali Vashistha standing in front of the IIT Madras emblem"></figure>
+      <div><p class="sub">MTech, Product Design and Management, IIIT Hyderabad</p><h1>Shaifali Vashistha</h1></div>
     </div>
-  </nav>
+    <p class="lead">I work out who is stuck, decide what to leave out, and build the first version to test it.</p>
+    <p class="bio">MTech student in Product Design and Management at IIIT Hyderabad, with a data science degree from IIT Madras. I start with the person who is stuck: I interview them, find the real problem, decide what the first version should leave out, and build something small enough to test. Recent work ranges from a Hinglish-aware deadline tracker for class chats to a follow-up system for rural health workers. Looking for a product management internship from <span class="todo">[Month 2027]</span>.</p>
+    <p class="links">
+      <a class="pill solid" href="#work">See the case studies</a>
+      <a class="pill" href="mailto:shaifalivashistha@gmail.com">Email me</a>
+      <a class="pill todo" href="https://www.linkedin.com/in/REPLACE-ME">LinkedIn</a>
+      <a class="pill" href="https://github.com/shaifalivashistha">GitHub</a>
+      <a class="pill todo" href="resume.pdf">Resume (PDF)</a>
+    </p>
+    <p class="avail">Open to Product Manager and Associate Product Manager internships from <span class="todo">[Month 2027]</span>, for <span class="todo">[N]</span> months. Based in <span class="todo">[City]</span>; <span class="todo">[open to remote / relocation]</span>.</p>
+  </div>
+  <aside class="ledger" aria-labelledby="ledger-h">
+    <h2 id="ledger-h">Left out on purpose</h2>
+    <p class="lsub">Five things I chose not to build, and why.</p>
+    <ul id="ledger"><li class="is-cut"><button type="button" class="lrow" aria-expanded="true"><span class="prod">DuckPad<i>tap to cross out</i></span><span class="cut">AI-written answers to students’ doubts</span><span class="why"><span>The duck only asks questions. 72% of students already go to AI first, and 55% of them check it only sometimes or less.</span></span></button></li><li class="is-cut"><button type="button" class="lrow" aria-expanded="true"><span class="prod">Deadline Radar<i>tap to cross out</i></span><span class="cut">Auto-confirming a date from a rumour</span><span class="why"><span>A speculative date becomes an amber conflict for a person to review. Nothing reaches the calendar unconfirmed.</span></span></button></li><li class="is-cut"><button type="button" class="lrow" aria-expanded="true"><span class="prod">WeInfluence<i>tap to cross out</i></span><span class="cut">Paying to rank higher</span><span class="why"><span>Brands choose on fit. Search ranking ignores membership, so nobody can pay to be chosen.</span></span></button></li><li class="is-cut"><button type="button" class="lrow" aria-expanded="true"><span class="prod">Aagman<i>tap to cross out</i></span><span class="cut">Automatic penalties for late updates</span><span class="why"><span>If an honest “I’m late” can trigger a penalty, carriers stop replying honestly.</span></span></button></li><li class="is-cut"><button type="button" class="lrow" aria-expanded="true"><span class="prod">Follow-Up Assurance<i>tap to cross out</i></span><span class="cut">Messaging patients automatically</span><span class="why"><span>The model ranks. A health worker decides whom to contact. It never overrides clinical judgement.</span></span></button></li></ul>
+    <p class="hint">Tap a row to cross it out and see why.</p>
+  </aside>
+</div></div></section>
 
-  <!-- ============ HERO / HEADER ============ -->
-  <header class="hero" id="hero">
-    <div class="hero-inner">
+<section class="block" id="work"><div class="wrap">
+  <div class="sechead"><h2 class="sec">Case studies</h2><p class="lede">Four projects, each one started from a person who was stuck. All of them are course or competition work. Each one says what was tested and what was only a hypothesis. Pick one to open it. Each has a small demo you can try.</p></div>
+  <div class="tiles" role="tablist" aria-label="Case studies"><button type="button" class="tile t-radar" role="tab" id="tab-deadline-radar" data-case="deadline-radar" aria-controls="deadline-radar" aria-selected="false"><svg viewBox="0 0 150 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="75" cy="75" r="22"/><circle cx="75" cy="75" r="44"/><circle cx="75" cy="75" r="66"/><path d="M75 9v132M9 75h132" stroke-width="1"/><g class="sweep"><path d="M75 75 L75 9 A66 66 0 0 1 121.7 28.3 Z" fill="currentColor" stroke="none" opacity=".55"/></g><circle cx="102" cy="50" r="4" fill="currentColor" stroke="none"/><circle cx="52" cy="96" r="4" fill="currentColor" stroke="none"/></svg><h3>Deadline Radar</h3><p class="o">A WhatsApp class chat, turned into verified deadlines.</p><ul class="chips"><li>Built and evaluated</li><li>5 user sessions</li><li>34 real messages</li></ul><span class="open">Open the case study</span></button><button type="button" class="tile t-duck" role="tab" id="tab-duckpad" data-case="duckpad" aria-controls="duckpad" aria-selected="false"><svg viewBox="0 0 150 150" aria-hidden="true" fill="currentColor"><g class="bob"><ellipse cx="70" cy="98" rx="44" ry="30"/><circle cx="104" cy="58" r="24"/><path d="M124 56 L146 62 L124 70 Z"/></g><circle cx="110" cy="52" r="4" fill="#fff"/><path d="M26 98q14 -26 36 -8" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></svg><h3>DuckPad</h3><p class="o">Write the doubt out first. Then decide who to ask.</p><ul class="chips"><li>13 interviews</li><li>103 survey responses</li><li>Clickable prototype</li></ul><span class="open">Open the case study</span></button><button type="button" class="tile t-fua" role="tab" id="tab-follow-up-assurance" data-case="follow-up-assurance" aria-controls="follow-up-assurance" aria-selected="false"><svg viewBox="0 0 150 150" aria-hidden="true" fill="currentColor"><circle cx="14.0" cy="14.0" r="4.6"/><circle cx="27.6" cy="14.0" r="4.6"/><circle cx="41.2" cy="14.0" r="4.6"/><circle cx="54.8" cy="14.0" r="4.6"/><circle cx="68.4" cy="14.0" r="4.6"/><circle cx="82.0" cy="14.0" r="4.6"/><circle cx="95.6" cy="14.0" r="4.6"/><circle cx="109.2" cy="14.0" r="4.6"/><circle cx="122.8" cy="14.0" r="4.6"/><circle cx="136.4" cy="14.0" r="4.6"/><circle cx="14.0" cy="27.6" r="4.6"/><circle cx="27.6" cy="27.6" r="4.6"/><circle cx="41.2" cy="27.6" r="4.6"/><circle cx="54.8" cy="27.6" r="4.6"/><circle cx="68.4" cy="27.6" r="4.6"/><circle cx="82.0" cy="27.6" r="4.6"/><circle cx="95.6" cy="27.6" r="4.6"/><circle cx="109.2" cy="27.6" r="4.6"/><circle cx="122.8" cy="27.6" r="4.6"/><circle cx="136.4" cy="27.6" r="4.6"/><circle cx="14.0" cy="41.2" r="4.6"/><circle cx="27.6" cy="41.2" r="4.6"/><circle cx="41.2" cy="41.2" r="4.6"/><circle cx="54.8" cy="41.2" r="4.6"/><circle cx="68.4" cy="41.2" r="4.6"/><circle cx="82.0" cy="41.2" r="4.6"/><circle cx="95.6" cy="41.2" r="4.6"/><circle cx="109.2" cy="41.2" r="4.6"/><circle cx="122.8" cy="41.2" r="4.6"/><circle cx="136.4" cy="41.2" r="4.6"/><circle cx="14.0" cy="54.8" r="4.6"/><circle cx="27.6" cy="54.8" r="4.6"/><circle cx="41.2" cy="54.8" r="4.6"/><circle cx="54.8" cy="54.8" r="4.6"/><circle cx="68.4" cy="54.8" r="4.6"/><circle cx="82.0" cy="54.8" r="4.6"/><circle cx="95.6" cy="54.8" r="4.6"/><circle cx="109.2" cy="54.8" r="4.6"/><circle cx="122.8" cy="54.8" r="4.6"/><circle cx="136.4" cy="54.8" r="4.6"/><circle cx="14.0" cy="68.4" r="4.6"/><circle cx="27.6" cy="68.4" r="4.6"/><circle cx="41.2" cy="68.4" r="4.6"/><circle cx="54.8" cy="68.4" r="4.6"/><circle cx="68.4" cy="68.4" r="4.6"/><circle cx="82.0" cy="68.4" r="4.6"/><circle cx="95.6" cy="68.4" r="4.6"/><circle cx="109.2" cy="68.4" r="4.6"/><circle cx="122.8" cy="68.4" r="4.6" opacity=".28"/><circle cx="136.4" cy="68.4" r="4.6" opacity=".28"/><circle cx="14.0" cy="82.0" r="4.6" opacity=".28"/><circle cx="27.6" cy="82.0" r="4.6" opacity=".28"/><circle cx="41.2" cy="82.0" r="4.6" opacity=".28"/><circle cx="54.8" cy="82.0" r="4.6" opacity=".28"/><circle cx="68.4" cy="82.0" r="4.6" opacity=".28"/><circle cx="82.0" cy="82.0" r="4.6" opacity=".28"/><circle cx="95.6" cy="82.0" r="4.6" opacity=".28"/><circle cx="109.2" cy="82.0" r="4.6" opacity=".28"/><circle cx="122.8" cy="82.0" r="4.6" opacity=".28"/><circle cx="136.4" cy="82.0" r="4.6" opacity=".28"/><circle cx="14.0" cy="95.6" r="4.6" opacity=".28"/><circle cx="27.6" cy="95.6" r="4.6" opacity=".28"/><circle cx="41.2" cy="95.6" r="4.6" opacity=".28"/><circle cx="54.8" cy="95.6" r="4.6" opacity=".28"/><circle cx="68.4" cy="95.6" r="4.6" opacity=".28"/><circle cx="82.0" cy="95.6" r="4.6" opacity=".28"/><circle cx="95.6" cy="95.6" r="4.6" opacity=".28"/><circle cx="109.2" cy="95.6" r="4.6" opacity=".28"/><circle cx="122.8" cy="95.6" r="4.6" opacity=".28"/><circle cx="136.4" cy="95.6" r="4.6" opacity=".28"/><circle cx="14.0" cy="109.2" r="4.6" opacity=".28"/><circle cx="27.6" cy="109.2" r="4.6" opacity=".28"/><circle cx="41.2" cy="109.2" r="4.6" opacity=".28"/><circle cx="54.8" cy="109.2" r="4.6" opacity=".28"/><circle cx="68.4" cy="109.2" r="4.6" opacity=".28"/><circle cx="82.0" cy="109.2" r="4.6" opacity=".28"/><circle cx="95.6" cy="109.2" r="4.6" opacity=".28"/><circle cx="109.2" cy="109.2" r="4.6" opacity=".28"/><circle cx="122.8" cy="109.2" r="4.6" opacity=".28"/><circle cx="136.4" cy="109.2" r="4.6" opacity=".28"/><circle cx="14.0" cy="122.8" r="4.6" opacity=".28"/><circle cx="27.6" cy="122.8" r="4.6" opacity=".28"/><circle cx="41.2" cy="122.8" r="4.6" opacity=".28"/><circle cx="54.8" cy="122.8" r="4.6" opacity=".28"/><circle cx="68.4" cy="122.8" r="4.6" opacity=".28"/><circle cx="82.0" cy="122.8" r="4.6" opacity=".28"/><circle cx="95.6" cy="122.8" r="4.6" opacity=".28"/><circle cx="109.2" cy="122.8" r="4.6" opacity=".28"/><circle cx="122.8" cy="122.8" r="4.6" opacity=".28"/><circle cx="136.4" cy="122.8" r="4.6" opacity=".28"/><circle cx="14.0" cy="136.4" r="4.6" opacity=".28"/><circle cx="27.6" cy="136.4" r="4.6" opacity=".28"/><circle cx="41.2" cy="136.4" r="4.6" opacity=".28"/><circle cx="54.8" cy="136.4" r="4.6" opacity=".28"/><circle cx="68.4" cy="136.4" r="4.6" opacity=".28"/><circle cx="82.0" cy="136.4" r="4.6" opacity=".28"/><circle cx="95.6" cy="136.4" r="4.6" opacity=".28"/><circle cx="109.2" cy="136.4" r="4.6" opacity=".28"/><circle cx="122.8" cy="136.4" r="4.6" opacity=".28"/><circle cx="136.4" cy="136.4" r="4.6" opacity=".28"/></svg><h3>Follow-Up Assurance</h3><p class="o">Care that was marked complete but never finished.</p><ul class="chips"><li>Data linkage</li><li>Risk model</li><li>Action design</li></ul><span class="open">Open the case study</span></button><button type="button" class="tile t-wi" role="tab" id="tab-weinfluence" data-case="weinfluence" aria-controls="weinfluence" aria-selected="false"><svg viewBox="0 0 150 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 120 L48 80 L76 104 L104 56 L132 30" stroke-linejoin="round"/><circle cx="20" cy="120" r="8" fill="currentColor"/><circle cx="48" cy="80" r="8" fill="currentColor"/><circle cx="76" cy="104" r="8" fill="currentColor"/><circle cx="104" cy="56" r="8" fill="currentColor"/><circle cx="132" cy="30" r="11" fill="currentColor"/></svg><h3>WeInfluence</h3><p class="o">Agree, fund and pay creator deals in one place.</p><ul class="chips"><li>Business model</li><li>Go-to-market</li><li>36-month model</li></ul><span class="open">Open the case study</span></button></div>
+  
+<article class="case t-radar" id="deadline-radar" role="tabpanel" aria-labelledby="tab-deadline-radar">
+  <div class="chead"><h3>Deadline Radar</h3><p class="one">Reads a WhatsApp class chat, finds the real deadlines and changes, and puts only the ones a student has verified on their calendar.</p><ul class="nums"><li><span class="n">85% → 94%</span><span class="l">category accuracy over 3 test cycles</span></li><li><span class="n">52% → 97%</span><span class="l">title match after one deterministic fix</span></li><li><span class="n">28 of 28</span><span class="l">dates exact on 34 real messages</span></li></ul></div>
+  <dl class="meta"><div><dt>Context</dt><dd>AI for Product Managers course, IIIT Hyderabad</dd></div><div><dt>Timeline</dt><dd>Monsoon 2026 <span class="todo">[confirm number of weeks]</span></dd></div><div><dt>My role</dt><dd>Product lead: user sessions, PRD, build-versus-rules decision, evaluation design and the working MVP <span class="todo">[confirm what you personally built]</span></dd></div><div><dt>Tools</dt><dd>Gemini for extraction, Python for date logic and calendar export, regex PII masking, an LLM judge plus two human raters for evaluation</dd></div></dl>
+  <blockquote class="decision"><p class="cap">The key decision</p><p>Rules alone fail on “kal submission hai”. An LLM alone invents dates. So the model extracts and classifies, and plain Python does every date calculation. Anything unstated stays empty.</p></blockquote>
+  
+<div class="demo" data-demo="radar"><h4>Try it: from class chat to calendar</h4>
+<p class="dn">The messages are samples I wrote for this demo, not real student chats. This is a scripted walkthrough of the rules, not the live tool. “Model alone” shows the failure I designed against (an invented 11:59 PM default), not a measured run.</p>
+<div class="seg" role="group" aria-label="How dates are handled"><button type="button" data-mode="radar" aria-pressed="true">Radar: the model reads, code works out dates</button><button type="button" data-mode="naive" aria-pressed="false">Model alone</button></div>
+<div class="two"><div class="pane"><h5>Class chat</h5><ul class="chat"></ul></div>
+<div class="pane"><h5>Calendar</h5><div class="cal"></div><h5 style="margin-top:14px">Needs review</h5><div class="rev"></div></div></div>
+<div class="row-actions"><button type="button" class="btn nx">Next message</button><button type="button" class="btn ghost all">Run all</button><button type="button" class="btn ghost rs">Reset</button></div></div>
+  <div class="cbody"><aside class="toc" aria-label="In this case study"><p>In this case study</p><ol><li><a href="#deadline-radar-problem-and-context">Problem</a></li><li><a href="#deadline-radar-research-and-insights">Research</a></li><li><a href="#deadline-radar-goals-and-success-metrics">Goals and metrics</a></li><li><a href="#deadline-radar-solution-and-key-decisions">Solution and decisions</a></li><li><a href="#deadline-radar-outcome-and-impact">Outcome</a></li><li><a href="#deadline-radar-learnings-and-what-i-would-do-differently">Learnings</a></li><li><a href="#deadline-radar-visuals-to-add">Visuals to add</a></li></ol></aside><div class="spec"><section id="deadline-radar-problem-and-context"><h5>Problem and context</h5><div class="txt"><p>Students are not short of information. They are short of knowing which message is current and true. In class WhatsApp chats, deadlines sit among 300+ messages a day. Dates arrive as “kal submission hai” or “by tonight”, with no calendar date. Extensions and room swaps contradict each other across days, and rumours (“someone said the exam shifted to the 24th?”) cause panic before anyone checks.</p><p><strong>Primary user:</strong> Aarav, a class representative who fields 200+ queries a week and spends about 45 minutes a day verifying announcements. <strong>Secondary user:</strong> Priya, a dual-degree student with five courses and eight WhatsApp groups.</p></div></section><section id="deadline-radar-research-and-insights"><h5>Research and insights</h5><div class="txt"><ul><li>Five 20-minute sessions with students, including a class representative, shaped the journey map and the severity of each pain point.</li><li>The biggest insight: Aarav is not short of information. He is short of a version he can prove. The critical pains were conflicting extensions and unverified rumours.</li><li>Two users added specifics: manual calendar entries end up with generic titles, and a noisy feed is half questions.</li><li>I built a test set of 34 real course messages from four IIIT Hyderabad batches, de-identified first: 12 scheduled events, 8 schedule changes, 7 submission deadlines, 5 casual chats and 2 cancellations. Chatter is in there on purpose, because a good filter has to ignore it.</li></ul></div></section><section id="deadline-radar-goals-and-success-metrics"><h5>Goals and success metrics</h5><div class="txt"><p>I set the ship gates before testing: category accuracy at least 90%, title match at least 85%, actionable detection F1 at least 95%, date and time accuracy at least 95%, and the LLM judge passing at least 90% on handling uncertainty. The product goal behind them: check less, trust more. Minutes saved per day is the outcome metric I have not measured yet.</p></div></section><section id="deadline-radar-solution-and-key-decisions"><h5>Solution and key decisions</h5><div class="txt"><div class="steps"><p class="cap">Five stages, in order</p><ol><li>Parse the chat export and mask phone numbers, emails and links on the student’s own machine.</li><li>Gemini reads English, Roman Hindi and Hinglish and returns strict JSON: deadline, event or change.</li><li>A resolver turns “kal” and “parso” into dates from the message’s own timestamp. Vague windows stay empty.</li><li>Reconciliation merges repeated reminders, weights by who sent the message, and flags rumours as amber conflicts.</li><li>Export a calendar file with the source message trail inside each event.</li></ol></div><ul><li><strong>Hybrid over pure rules or pure LLM.</strong> Regex breaks on Roman Hindi and casual time words. A raw LLM invents defaults such as 11:59 PM. The cost of the hybrid is two systems to maintain. I accepted that because a wrong date is worse than a missing one.</li><li><strong>Human last.</strong> Low-confidence items go to a Needs Review list, every event links to the messages behind it, and a speculative date is never confirmed automatically.</li><li><strong>Privacy by design.</strong> Personal details are masked locally before any model call, and plaintext chats are not stored on external servers.</li></ul><div class="leftout"><p class="cap">Left out on purpose</p><ul><li><s>Sending WhatsApp messages from a student’s account</s><span class="why"> the tool never speaks for the student</span></li><li><s>Auto-confirming speculative dates or changes.</s></li><li><s>Chrome extension, an add-to-calendar link and LMS sync</s><span class="why"> planned for later phases, once the core is trusted</span></li></ul></div></div></section><section id="deadline-radar-outcome-and-impact"><h5>Outcome and impact</h5><div class="txt"><figure class="bars"><figcaption>Three test cycles on the same 34 messages (first cycle → last cycle)</figcaption><div class="brow"><span class="blab">Category accuracy</span><span class="btrack two" aria-hidden="true"><i class="b0" style="--w:85.3%"></i><i class="b1" style="--w:94.1%"></i></span><span class="bval">85.3% → 94.1%</span></div><div class="brow"><span class="blab">Title match</span><span class="btrack two" aria-hidden="true"><i class="b0" style="--w:51.7%"></i><i class="b1" style="--w:96.6%"></i></span><span class="bval">51.7% → 96.6%</span></div><div class="brow"><span class="blab">Judge: handles uncertainty</span><span class="btrack two" aria-hidden="true"><i class="b0" style="--w:76.5%"></i><i class="b1" style="--w:94.1%"></i></span><span class="bval">76.5% → 94.1%</span></div><p class="legend"><span class="k0"></span>first cycle <span class="k1"></span>last cycle</p></figure><p>Dates were exact on 28 of 28 and times on 15 of 15. The LLM judge found no fabricated dates or times. Two human raters scored an 8-message sample and agreed with the judge on every high-risk case: actionable filtering, rumour flagging and unstated course names. All six ship gates passed.</p><p><strong>What this does not show.</strong> All three cycles reused the same 34 messages, so this is not a held-out test. The human check was 8 messages. The time-saving benefit rests on five user sessions and has not been measured at scale.</p></div></section><section id="deadline-radar-learnings-and-what-i-would-do-differently"><h5>Learnings and what I would do differently</h5><div class="txt"><ul><li>The biggest accuracy gain was not a better model. Adding a course-and-item prefix to titles took title match from 52% to 97%, and it was a deterministic rule.</li><li>Next time I would keep a separate test set from day one, before tuning any prompt.</li><li>I would run it with one real class representative for a week and measure the minutes it saves.</li></ul></div></section><section id="deadline-radar-visuals-to-add"><h5>Visuals to add</h5><div class="txt"><ul class="visuals"><li><span class="todo">[Add: customer journey map for Aarav, exported from the deck]</span></li><li><span class="todo">[Add: annotated screenshot of the Overview screen showing a Needs Review item]</span></li><li><span class="todo">[Add: one message-to-event example (“kal submission hai” to a dated deadline), names removed]</span></li><li><span class="todo">[Add: link to the repo or a 60-second screen recording of the MVP]</span></li></ul></div></section></div></div>
+</article>
+<article class="case t-duck" id="duckpad" role="tabpanel" aria-labelledby="tab-duckpad">
+  <div class="chead"><h3>DuckPad</h3><p class="one">A private notepad that turns “I’m stuck” into a clear question, so students ask for help earlier instead of staying silent or pasting an AI answer.</p><ul class="nums"><li><span class="n">13 + 103</span><span class="l">interviews and survey responses</span></li><li><span class="n">28 → 4 → 1</span><span class="l">ideas, shortlisted concepts, final solution</span></li><li><span class="n">72%</span><span class="l">go to AI first when stuck</span></li></ul></div>
+  <dl class="meta"><div><dt>Context</dt><dd>Design Thinking course (PD1.301), IIIT Hyderabad</dd></div><div><dt>Timeline</dt><dd>Monsoon 2026 <span class="todo">[confirm number of weeks]</span></dd></div><div><dt>My role</dt><dd>User research, synthesis, problem definition, ideation and prototype</dd></div><div><dt>Tools</dt><dd>Semi-structured interviews, survey, affinity mapping, personas and journey maps, <span class="todo">[prototype stack]</span>, a browser prototype with a guided tour</dd></div></dl>
+  <blockquote class="decision"><p class="cap">The key decision</p><p>The research said the barrier is not a shortage of tutors. It is the moment of deciding whether to ask. So the first step in DuckPad is to write the doubt out, and the duck only asks questions.</p></blockquote>
+  
+<div class="demo" data-demo="duck"><h4>Try it: write the doubt out first</h4>
+<p class="dn">A simplified version of the DuckPad notepad. Type anything made up. Nothing is saved or sent.</p>
+<div class="duckgrid"><div class="pad">
+<label>Goal<textarea data-p="goal" placeholder="What are you trying to do?"></textarea></label>
+<label>Stuck<textarea data-p="stuck" placeholder="Where does it stop making sense?"></textarea></label>
+<label>Tried<textarea data-p="tried" placeholder="What have you already tried?"></textarea></label>
+<label>Guess<textarea data-p="guess" placeholder="What would you try next?"></textarea></label></div>
+<div class="duckside"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="54" cy="78" rx="38" ry="26" fill="#F2B705"/><circle cx="82" cy="42" r="22" fill="#F2B705"/><path d="M100 40 L118 46 L100 54 Z" fill="#E4572E"/><circle cx="87" cy="37" r="3.6" fill="#15233B"/><path d="M22 78q12-22 32-6" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg><div class="bubble" aria-live="polite">Click a box and the duck asks a question. It never answers.</div>
+<div class="pass" hidden><p>Still stuck? Pass it on, anonymously:</p><div class="seg"><button type="button" data-to="the course board">Course board</button><button type="button" data-to="an available helper">A helper</button><button type="button" data-to="a friend you choose">A friend</button></div></div>
+<p class="sent" aria-live="polite"></p></div></div></div>
+  <div class="cbody"><aside class="toc" aria-label="In this case study"><p>In this case study</p><ol><li><a href="#duckpad-problem-and-context">Problem</a></li><li><a href="#duckpad-research-and-insights">Research</a></li><li><a href="#duckpad-goals-and-success-metrics">Goals and metrics</a></li><li><a href="#duckpad-solution-and-key-decisions">Solution and decisions</a></li><li><a href="#duckpad-outcome-and-impact">Outcome</a></li><li><a href="#duckpad-learnings-and-what-i-would-do-differently">Learnings</a></li><li><a href="#duckpad-visuals-to-add">Visuals to add</a></li></ol></aside><div class="spec"><section id="duckpad-problem-and-context"><h5>Problem and context</h5><div class="txt"><p>At IIIT Hyderabad, being stuck is routine, but what happens next is private: whether to ask, whom to ask, and whether to trust the answer. The brief was peer-to-peer tutoring. I started by assuming the problem was too few helpers.</p></div></section><section id="duckpad-research-and-insights"><h5>Research and insights</h5><div class="txt"><p>13 interviews (first-years through MTech, MS and one TA) and a survey of 103 students, then an affinity map, 12 graded findings and three personas: Silent Prakriti (a new student), AI-first Nikhil and Helping Rohan.</p><figure class="bars"><figcaption>Where students go for help (survey)</figcaption><div class="brow"><span class="blab">A friend</span><span class="btrack" aria-hidden="true"><i style="--w:83%"></i></span><span class="bval">83%</span></div><div class="brow"><span class="blab">A TA</span><span class="btrack" aria-hidden="true"><i style="--w:43%"></i></span><span class="bval">43%</span></div><div class="brow"><span class="blab">A senior</span><span class="btrack" aria-hidden="true"><i style="--w:31%"></i></span><span class="bval">31%</span></div><div class="brow"><span class="blab">A professor</span><span class="btrack" aria-hidden="true"><i style="--w:13%"></i></span><span class="bval">13%</span></div><div class="brow"><span class="blab">An open post</span><span class="btrack" aria-hidden="true"><i style="--w:4%"></i></span><span class="bval">4%</span></div></figure><ul><li>Being stuck is routine: 93% were stuck for over an hour at least twice in a month.</li><li>About two in three stayed silent at least sometimes, and 73% of first-years did. In one interview: “if I ask a basic thing, it’ll prove I shouldn’t be here.”</li><li>70% do not always know whom to ask. 72% go to AI first, and 55% of them check the answer only sometimes or less.</li><li>Helpers are stretched: 78% were asked for help two or more times last month, usually during their own deadlines.</li></ul><p>That changed the question. I stopped asking how to supply helpers and started asking how to make asking feel as low-risk as asking a close friend.</p></div></section><section id="duckpad-goals-and-success-metrics"><h5>Goals and success metrics</h5><div class="txt"><p>How might we make reaching a person who can help feel low-risk and well-timed for both sides, so students ask early and come away understanding, not just with an answer? Proposed measures, not yet run: the share of doubts written out, the share solved while writing, the share passed on, replies per doubt and time to first reply, and whether a few helpers carry most of the load. Baseline: about two in three students stay silent at least sometimes.</p></div></section><section id="duckpad-solution-and-key-decisions"><h5>Solution and key decisions</h5><div class="txt"><p>I generated 28 ideas with ten techniques, scored each from 1 to 3 on eight criteria, shortlisted four concepts, then combined them around one first step: write the doubt out.</p><ul><li><strong>Write it out first.</strong> A private notepad (Goal, Stuck, Tried, Guess). The duck asks questions and never answers. The bet is that writing it out is often enough to solve it, or at least to make the doubt clear.</li><li><strong>A second door for AI answers.</strong> “I have an answer I don’t fully get”: explain each step in your own words, circle the one you cannot, and ask about only that step.</li><li><strong>Pass it on safely.</strong> Post the written page under a duck nickname to a course board, an available helper or a friend. Helpers choose when they are free, which courses, and a limit of one to three requests a night.</li></ul><div class="leftout"><p class="cap">Left out on purpose</p><ul><li><s>AI-generated answers inside the app.</s></li><li><s>An algorithm that decides who helps.</s></li><li><s>Points and leaderboards.</s></li><li><s>A general chat inbox.</s></li><li><s>Full solutions for graded work.</s></li></ul></div><p><strong>Trade-off I am still unsure about.</strong> A nickname lowers the cost of asking, and also the cost of behaving badly. A persistent duck identity per person is a partial answer, not a solution.</p></div></section><section id="duckpad-outcome-and-impact"><h5>Outcome and impact</h5><div class="txt"><p>A clickable browser prototype on sample data with a guided tour that quotes the research, and a 3 minute 37 second demo video. It shows the whole journey from a private page to a resolved, archived doubt.</p><p><strong>What this does not show.</strong> DuckPad has not been tested with students, helpers or TAs, so I make no claim about adoption. The survey was about half first-years, reached through our own networks, and self-reported. I have a validation plan: one course, a short period, six to eight follow-up conversations, and helper load recorded.</p></div></section><section id="duckpad-learnings-and-what-i-would-do-differently"><h5>Learnings and what I would do differently</h5><div class="txt"><ul><li>Three changes of mind shaped it: from supplying helpers to making asking safe; from “as comfortable as with a friend” to “lower risk”; and from “new students” to “anyone with a basic-feeling doubt”.</li><li>I would test the cheapest version first. A paper question wall with an optional name tests the anonymity assumption directly, before any code.</li><li>I would interview TAs and faculty earlier. Five interviewees pointed to course design, access or timing as the real fix, and DuckPad treats symptoms of it.</li></ul></div></section><section id="duckpad-visuals-to-add"><h5>Visuals to add</h5><div class="txt"><ul class="visuals"><li><span class="todo">[Add: photo of the affinity map]</span></li><li><span class="todo">[Add: the three persona cards with their journey maps]</span></li><li><span class="todo">[Add: three prototype screens: private notepad, check-an-AI-answer, course board]</span></li><li><span class="todo">[Add: link to the live prototype and the 3:37 demo video]</span></li></ul></div></section></div></div>
+</article>
+<article class="case t-fua" id="follow-up-assurance" role="tabpanel" aria-labelledby="tab-follow-up-assurance">
+  <div class="chead"><h3>Follow-Up Assurance</h3><p class="one">Links scattered rural health records, predicts which patients will miss their next step after a teleconsultation, and gives each health worker one action.</p><ul class="nums"><li><span class="n">48.1%</span><span class="l">of “completed” consultations left required care unfinished</span></li><li><span class="n">97.9%</span><span class="l">of 32,000+ records linked at high confidence</span></li><li><span class="n">16% → 77%</span><span class="l">real dropout, lowest to highest risk tier</span></li></ul></div>
+  <dl class="meta"><div><dt>Context</dt><dd>Infinium Case-A-Thon, Round 1 and final presentation</dd></div><div><dt>Timeline</dt><dd><span class="todo">[Month]</span> 2026</dd></div><div><dt>My role</dt><dd>End to end across a team of four (Team WardNo. 4): problem framing, data linkage, analysis, risk model, intervention design and the deck <span class="todo">[confirm which parts you wrote yourself]</span></dd></div><div><dt>Tools</dt><dd>Python <span class="todo">[confirm libraries]</span>, fuzzy record matching, logistic regression, a synthetic dataset of 13 files</dd></div></dl>
+  <blockquote class="decision"><p class="cap">The key decision</p><p>The call is only step one. So I treated “completed care” as the outcome, not “completed consultation”, and designed the product around the one next action a health worker can take on a low-end phone.</p></blockquote>
+  
+<div class="demo" data-demo="fua"><h4>Try it: where care stops, and who gets the next call</h4>
+<p class="dn">Left: a scaled picture of the synthetic dataset I analysed, one dot per 1 in 100 episodes. Right: five patients I invented to show how the daily list works. The thresholds and actions come from my proposal.</p>
+<div class="two"><div class="pane"><h5>100 teleconsultation episodes</h5>
+<div class="seg" role="group" aria-label="Filter the dots"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="lost" aria-pressed="false">Care left unfinished</button><button type="button" data-f="med" aria-pressed="false">Stalled at medicine</button></div>
+<div class="dots" aria-hidden="true"></div><p class="dcap" aria-live="polite"></p></div>
+<div class="pane"><h5>A health worker’s list for the day (sample)</h5><ul class="qlist"></ul><div class="why2" style="margin-top:10px" aria-live="polite"></div></div></div></div>
+  <div class="cbody"><aside class="toc" aria-label="In this case study"><p>In this case study</p><ol><li><a href="#follow-up-assurance-problem-and-context">Problem</a></li><li><a href="#follow-up-assurance-research-and-insights">Research</a></li><li><a href="#follow-up-assurance-goals-and-success-metrics">Goals and metrics</a></li><li><a href="#follow-up-assurance-solution-and-key-decisions">Solution and decisions</a></li><li><a href="#follow-up-assurance-outcome-and-impact">Outcome</a></li><li><a href="#follow-up-assurance-learnings-and-what-i-would-do-differently">Learnings</a></li><li><a href="#follow-up-assurance-visuals-to-add">Visuals to add</a></li></ol></aside><div class="spec"><section id="follow-up-assurance-problem-and-context"><h5>Problem and context</h5><div class="txt"><p>At Ayushman Arogya Mandirs in Telangana, a Community Health Officer (CHO) connects patients with hypertension or diabetes to district hospital doctors over eSanjeevani. The system marks the consultation “completed”. But the patient must still collect medicine, complete tests and return for review, and those records sit in separate registers that are never linked. Nobody can see who dropped out.</p><p><strong>Users:</strong> CHOs and ASHA workers, who have limited time, low-end phones and patchy connectivity. <strong>Beneficiaries:</strong> rural patients on long-term care.</p></div></section><section id="follow-up-assurance-research-and-insights"><h5>Research and insights</h5><div class="txt"><p>This was a data-led case on a synthetic dataset: 5,000 patients and 5,516 teleconsultation episodes across 13 files.</p><figure class="bars"><figcaption>Share of patients who finished each step after the call</figcaption><div class="brow"><span class="blab">Collected medicine</span><span class="btrack" aria-hidden="true"><i style="--w:64%"></i></span><span class="bval">64%</span></div><div class="brow"><span class="blab">Completed the test</span><span class="btrack" aria-hidden="true"><i style="--w:72%"></i></span><span class="bval">72%</span></div><div class="brow"><span class="blab">Attended review</span><span class="btrack" aria-hidden="true"><i style="--w:69%"></i></span><span class="bval">69%</span></div></figure><ul><li>48.1% of 4,132 labelled episodes were lost to follow-up on at least one required step, and 59% of those stalled at the first step: collecting medicine.</li><li>Loss rises with distance (32% to 57%) and with the number of required steps (0% to 69%). When medicine was out of stock, 77% were lost, against 38% when it was dispensed.</li><li>Today’s outreach barely works: where a health worker reached the patient, 84.6% were still lost, against 80.5% where they did not. Reminders sent after the fact and without targeting are not enough.</li></ul></div></section><section id="follow-up-assurance-goals-and-success-metrics"><h5>Goals and success metrics</h5><div class="txt"><p>Success is more patients completing care, not more alerts. Primary: lost-to-follow-up rate (baseline 48.1%) and fully completed care journeys per 100 episodes. Operational: outreach completion, time to follow-up, patients per worker per day and the false-alarm burden. Proposed pilot: three months across two or three blocks, comparing risk-guided outreach with current practice.</p></div></section><section id="follow-up-assurance-solution-and-key-decisions"><h5>Solution and key decisions</h5><div class="txt"><div class="steps"><p class="cap">The loop, in order</p><ol><li>Connect: link the scattered records into one patient view.</li><li>Predict: score each episode and name the step most likely to be missed.</li><li>Prioritise: turn the score into a short, ranked list for each worker.</li><li>Act and learn: the worker does one action, logs the result, and the model retrains on outcomes.</li></ol></div><ul><li><strong>Linkage without a patient ID.</strong> I matched on masked phone, village, fuzzy name and age. 789 distinct names were shared across 4,991 of 5,000 patients, so name alone could never work. Where ABHA numbers exist, linkage can become exact.</li><li><strong>A simple model, on purpose.</strong> Logistic regression scored AUC 0.70, about the same as random forest (0.69) and gradient boosting (0.69). I chose it because a CHO can be told “high risk mainly because of distance and three required steps”. It uses only what is known when the call ends, and leaves out dispensing, test and visit outcomes, which would leak the answer.</li><li><strong>One action per tier.</strong> Risk of 0.75 or more: CHO home visit within 48 hours, with a stock check first. 0.60 to 0.75: ASHA phone call and a scheduled visit. Below 0.60: a reminder. Each worker sees a capped list of about 15 patients a day, so the model ranks and the worker does not scan registers.</li></ul><div class="leftout"><p class="cap">Left out on purpose</p><ul><li><s>Raw blood pressure or glucose values on the worker’s phone screen</s><span class="why"> the app shows only what is needed to act</span></li><li><s>Any automatic contact with a patient.</s></li><li><s>Rupee cost figures</s><span class="why"> the data could not support them, so I gave the formulas to track instead</span></li></ul></div></div></section><section id="follow-up-assurance-outcome-and-impact"><h5>Outcome and impact</h5><div class="txt"><p>Risk tiers separate real outcomes: 16% of the lowest tier dropped out against 77% of the highest. Cross-validation (0.71 ± 0.01) and a chronological split (train January to April, test May to June, 0.70) agreed, so the model is stable rather than fitted to one split. Submitted three files: patient linkage (25,586 rows), episode risk predictions (1,384) and an action queue (420).</p><p><strong>What this does not show.</strong> Synthetic data, no deployment, and I did not speak to CHOs or ASHAs <span class="todo">[confirm]</span>. The competition result: <span class="todo">[result or “not announced”]</span>.</p></div></section><section id="follow-up-assurance-learnings-and-what-i-would-do-differently"><h5>Learnings and what I would do differently</h5><div class="txt"><ul><li>The model was the easy part. The product is the action: who does what, within how many hours, with which stock check.</li><li>Stock-outs mattered a great deal (77% lost against 38%), so the first action for the highest tier is a stock check before the visit, not just the visit.</li><li>In a real build, my first step would be shadowing a CHO for a day. I would do that before touching data.</li></ul></div></section><section id="follow-up-assurance-visuals-to-add"><h5>Visuals to add</h5><div class="txt"><ul class="visuals"><li><span class="todo">[Add: the care-journey funnel chart from the deck]</span></li><li><span class="todo">[Add: dropout rate by distance and by number of required steps]</span></li><li><span class="todo">[Add: one mock screen of a CHO’s daily action list]</span></li><li><span class="todo">[Add: a simple diagram of the six record sources linking into one patient view]</span></li></ul></div></section></div></div>
+</article>
+<article class="case t-wi" id="weinfluence" role="tabpanel" aria-labelledby="tab-weinfluence">
+  <div class="chead"><h3>WeInfluence</h3><p class="one">A transaction layer for creator and brand deals: agree the scope in writing, fund the deal before work starts, and pay on approval.</p><ul class="nums"><li><span class="n">≈85%</span><span class="l">of non-metro creators ran no paid campaign in a year (ISB–Hashfame, 2026)</span></li><li><span class="n">10% vs 15–25%</span><span class="l">brand fee against typical agency commission</span></li><li><span class="n">Month 35</span><span class="l">base-case break-even, from an assumption model</span></li></ul></div>
+  <dl class="meta"><div><dt>Context</dt><dd>Product Management course, IIIT Hyderabad</dd></div><div><dt>Timeline</dt><dd>Monsoon 2026 <span class="todo">[confirm number of weeks]</span></dd></div><div><dt>My role</dt><dd>Problem framing, market sizing, competitor map, business model and unit economics, go-to-market, roadmap and metrics</dd></div><div><dt>Tools</dt><dd>Secondary research, a short creator survey, a 36-month spreadsheet model <span class="todo">[WeInfluence_Financial_Model.xlsx]</span>, <span class="todo">[Figma or other tools used]</span></dd></div></dl>
+  <blockquote class="decision"><p class="cap">The key decision</p><p>Brands are the scarce side, so launch brands first and win them by hand: seed about 250 verified creators in Hyderabad, then hand-match the first 20 to 30 paid deals before building any matching algorithm.</p></blockquote>
+  
+<div class="demo" data-demo="wi"><h4>Try it: follow one deal, then price it</h4>
+<p class="dn">Tap a step to see who acts and where the money sits. The calculator uses my pricing assumptions, not real deals.</p>
+<div class="steps7" role="group" aria-label="Deal steps"></div><div class="stepinfo" aria-live="polite"></div><div class="money" aria-live="polite"></div>
+<div class="calc"><h5>What does a deal cost the brand?</h5><div class="crow">
+<div class="ctl"><label for="wi-v">Deal value <output id="wi-vo">₹10,000</output></label><input id="wi-v" type="range" min="5000" max="50000" step="1000" value="10000"></div>
+<div class="ctl"><label for="wi-a">Agency commission to compare <output id="wi-ao">20%</output></label><input id="wi-a" type="range" min="15" max="25" step="1" value="20">
+<p style="margin-top:10px"><label class="chk"><input id="wi-r" type="checkbox"> Repeat creator (5% fee)</label></p></div></div>
+<div class="outs"><div><span class="k" id="o-fl">Fee (10%)</span><span class="v" id="o-fee"></span></div><div><span class="k">Brand pays in total</span><span class="v" id="o-brand"></span></div><div><span class="k" id="o-agl">Agency commission (20%)</span><span class="v" id="o-ag"></span></div></div>
+<p class="dn" style="margin:12px 0 0">Creators pay nothing on deals. The creator receives the full deal value once the brand approves.</p></div></div>
+  <div class="cbody"><aside class="toc" aria-label="In this case study"><p>In this case study</p><ol><li><a href="#weinfluence-problem-and-context">Problem</a></li><li><a href="#weinfluence-research-and-insights">Research</a></li><li><a href="#weinfluence-goals-and-success-metrics">Goals and metrics</a></li><li><a href="#weinfluence-solution-and-key-decisions">Solution and decisions</a></li><li><a href="#weinfluence-outcome-and-impact">Outcome</a></li><li><a href="#weinfluence-learnings-and-what-i-would-do-differently">Learnings</a></li><li><a href="#weinfluence-visuals-to-add">Visuals to add</a></li></ol></aside><div class="spec"><section id="weinfluence-problem-and-context"><h5>Problem and context</h5><div class="txt"><p>Creator and brand deals break between the first DM and the final payment. About 85% of non-metro creators (roughly 2.3 million of 2.72 million) completed no paid brand campaign in a year. For those who do, payment cycles run 60 to 90 days and the scope lives in chat. Agencies take 15 to 25%, which small deals of ₹5,000 to ₹50,000 cannot absorb.</p><p><strong>Root cause:</strong> there is no shared, enforceable record of what was agreed, what was delivered and what is owed. <strong>Who I started with:</strong> nano and micro creators in tier 2 and 3 cities, and small brands that spend ₹10,000 to ₹40,000 a month on creators with no dedicated manager.</p></div></section><section id="weinfluence-research-and-insights"><h5>Research and insights</h5><div class="txt"><ul><li>A short survey of four creators: three were paid late more than once, none usually had a written contract, and all four reported unclear expectations. That is an early signal, not a prevalence figure.</li><li>No brand interviews were done. I marked the whole brand side as hypotheses in the deck instead of presenting personas as findings.</li><li>Competitors validate demand but leave the wedge open: agencies cost too much for small tickets, discovery tools find creators but do not close deals, affiliate platforms pay per sale, and global marketplaces are not built for GST, TDS or regional languages.</li><li>Market sizing from published estimates: a spend pool of ₹3,000 to 3,600 crore, a serviceable slice of ₹300 to 500 crore (my assumption: 10 to 15% of the pool), and a base-case target of about ₹10 crore of deal value by month 36.</li></ul></div></section><section id="weinfluence-goals-and-success-metrics"><h5>Goals and success metrics</h5><div class="txt"><p><strong>North Star: completed paid collaborations per month, not sign-ups.</strong> One event proves both sides won: the creator delivered, the brand approved and the money moved. Pilot gates I proposed: at least 70% on-time delivery and payment, at least 40% of brands repeating, disputes under 5%, and lifetime value at least three times acquisition cost. These are gates to test, not results.</p></div></section><section id="weinfluence-solution-and-key-decisions"><h5>Solution and key decisions</h5><div class="txt"><div class="steps"><p class="cap">One workflow from first brief to final payout</p><ol><li>Join and verify.</li><li>Brief and discover.</li><li>Apply and shortlist.</li><li>Agree and fund: a written agreement with deliverables, revisions, usage rights and dates, and the brand funds the deal.</li><li>Deliver: drafts and proof of posting.</li><li>Approve and pay: funds release when the brand approves.</li><li>Rate and repeat (Phase 2).</li></ol></div><ul><li><strong>The shared record is the product.</strong> Both sides come back to it, and reputation and records live on the platform, which is the answer to deals moving off it.</li><li><strong>Who pays.</strong> The brand pays 10% of the deal (5% on repeat creators) and creators pay nothing on deals. On a ₹10,000 deal the brand pays ₹11,000 and the creator receives ₹10,000. The same deal through an agency at 20% would cost ₹2,000 in commission.</li><li><strong>I cut my own prices.</strong> Brand plans were first drafted at ₹1,999, ₹4,999 and ₹9,999+ a month. After sizing them against ₹10,000 to ₹40,000 of monthly creator spend, I brought the paid tiers down to ₹1,499 and ₹3,999.</li><li><strong>Fairness guardrail.</strong> Search ranking ignores membership. No paid badge and no guaranteed shortlist.</li></ul><div class="leftout"><p class="cap">Left out on purpose</p><ul><li><s>AI-assisted matching and rate guidance</s><span class="why"> needs completed-deal data first</span></li><li><s>Fraud detection, native apps, advanced analytics and an enterprise plan</s><span class="why"> Phase 3</span></li><li><s>Holding money ourselves</s><span class="why"> funds would move through a licensed payment partner, with legal review pending</span></li></ul></div></div></section><section id="weinfluence-outcome-and-impact"><h5>Outcome and impact</h5><div class="txt"><figure class="tbl"><figcaption>Same ₹10,000 deal, two ways to pay for it</figcaption><table><thead><tr><th scope='col'></th><th scope='col'>WeInfluence</th><th scope='col'>Typical agency (20%)</th></tr></thead><tbody><tr><th scope='row'>Cost to the brand on a ₹10,000 deal</th><td>₹1,000 fee (10%)</td><td>₹2,000 commission (assumed 20%)</td></tr><tr><th scope='row'>Creator receives</th><td>₹10,000 on approval</td><td>Not modelled</td></tr></tbody></table></figure><p>An assumption-based model, not a forecast. Base case: 200 active brands and about 400 deals a month at ₹10,000 gives roughly ₹4.45 lakh of monthly revenue by month 24, break-even around month 35 and a peak funding need near ₹39 lakh. In the conservative case it does not break even within 36 months, and I wrote down what I would do then: cut costs, or pivot to a brand-side tool or a managed service.</p><p><strong>What this does not show.</strong> Nothing here is validated: four creator survey responses, no brand interviews and no pilot.</p></div></section><section id="weinfluence-learnings-and-what-i-would-do-differently"><h5>Learnings and what I would do differently</h5><div class="txt"><ul><li>A detailed financial model on four survey responses is a way to generate hypotheses, not evidence. I would put the model second and the interviews first: 15 to 20 creator and 10 to 15 brand interviews in the first six weeks, as my own plan says.</li><li>The fee only works if brands accept it. I would test fee acceptance on real pilot deals before refining plans or referral rewards.</li><li>I would pick one city and one category first and measure fill rate on briefs before adding anything else.</li></ul></div></section><section id="weinfluence-visuals-to-add"><h5>Visuals to add</h5><div class="txt"><ul class="visuals"><li><span class="todo">[Add: the seven-step deal workflow as a single strip]</span></li><li><span class="todo">[Add: the sample agreement card (Glow Serum launch), with funded status]</span></li><li><span class="todo">[Add: money-flow diagram for a ₹10,000 deal]</span></li><li><span class="todo">[Add: roadmap showing MVP, Phase 2 and Phase 3]</span></li></ul></div></section></div></div>
+</article>
+</div></section>
 
-      <!-- Profile photo placeholder. Replace images/profile.jpeg with your own photo. -->
-      <div class="photo-frame">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="images/profile.jpeg" alt="Portrait of Shaifali Vashistha">
-      </div>
+<section class="block" id="other"><div class="wrap">
+  <div class="sechead"><h2 class="sec">Other projects</h2></div>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="Competition">Competitions</button>
+    <button type="button" aria-pressed="false" data-f="Course">Course projects</button>
+    <button type="button" aria-pressed="false" data-f="Earlier">Earlier work</button>
+  </div>
+  <div class="grid3" id="projgrid"><article class="proj" id="aagman" data-kind="Competition" style="--c:#1F4FD1"><span class="kind">Competition</span><h3>Aagman</h3><p class="ctx">IIM Calcutta Prod-A-Thon, Round 1, 2026</p><p>Freight handovers: carriers share ETAs, but receivers cannot plan crews around them. Scored six opportunities, kept AI to reading Hinglish replies, set three pilot gates. <span class="todo">[Result]</span></p></article><article class="proj" id="carebridge" data-kind="Competition" style="--c:#1F4FD1"><span class="kind">Competition</span><h3>CareBridge 2.0</h3><p class="ctx">The Eureka Effect (VYUH 11), Dec 2026</p><p>Check-in and response loop for elderly parents living alone, by smartphone or voice call. Three early conversations and a 30-day pilot plan. <span class="todo">[Result]</span></p></article><article class="proj" id="mess-market" data-kind="Course" style="--c:#0F6B5A"><span class="kind">Course project</span><h3>Mess Market</h3><p class="ctx">Business Fundamentals course, Monsoon 2026</p><p>Students resell unused mess meals on WhatsApp. Of 4,128 posts, 11% showed a price. Framed with Kano, QFD and a smoke test. <span class="todo">[Survey and prototype status]</span></p></article><article class="proj" id="mentorship" data-kind="Earlier" style="--c:#566377"><span class="kind">Earlier work</span><h3>Mentorship platform</h3><p class="ctx">IIT Madras BS, Fall 2022</p><p>Mentorship app for BS students: user stories from interviews, Figma wireframes, Jira sprints, Flask and REST backend.</p></article><article class="proj" id="ssd" data-kind="Course" style="--c:#0F6B5A"><span class="kind">Course project</span><h3>Software System Design project</h3><p class="ctx">IIIT Hyderabad, Monsoon 2026</p><p><span class="todo">[Add the project name, the problem it solved, and one design decision with its trade-off.]</span></p></article><article class="proj" id="earlier" data-kind="Earlier" style="--c:#566377"><span class="kind">Earlier work</span><h3>Earlier builds</h3><p class="ctx">IIT Madras BS, 2021 to 2023</p><p>Kanban app with reminder emails, a self-tracker, reinforcement learning (bandits, Q-learning, SARSA) and analysis projects.</p></article></div>
+</div></section>
 
-      <div class="hero-text">
-        <p class="eyebrow">Personal&nbsp;Page</p>
-        <h1 class="hero-name">Shaifali Vashistha</h1>
-        <p class="hero-role">Product Design &amp; Management &nbsp;|&nbsp; Data Science &nbsp;|&nbsp; Technology &amp; Creativity</p>
-        <p class="hero-tags">#ProductDesign &nbsp;#DataScience &nbsp;#Coding &nbsp;#ProblemSolving &nbsp;#AI &nbsp;#Creativity</p>
-      </div>
+<section class="block" id="toolkit"><div class="wrap">
+  <div class="sechead"><h2 class="sec">Skills and toolkit</h2><p class="lede">Tap a skill to see where I used it.</p></div>
+  <div class="skillgrp"><h3>Product</h3><div class="skills"><button type="button" aria-pressed="false" data-skill="interviews">User interviews</button><button type="button" aria-pressed="false" data-skill="surveys">Surveys</button><button type="button" aria-pressed="false" data-skill="personas">Personas</button><button type="button" aria-pressed="false" data-skill="personas">Journey maps</button><button type="button" aria-pressed="false" data-skill="kano">Kano</button><button type="button" aria-pressed="false" data-skill="kano">Conjoint</button><button type="button" aria-pressed="false" data-skill="kano">QFD</button><button type="button" aria-pressed="false" data-skill="comp">Competitive analysis</button><button type="button" aria-pressed="false" data-skill="market">Market sizing</button><button type="button" aria-pressed="false" data-skill="prd">PRDs</button><button type="button" aria-pressed="false" data-skill="mvp">MVP scoping</button><button type="button" aria-pressed="false" data-skill="metrics">North Star and success metrics</button><button type="button" aria-pressed="false" data-skill="pilot">Pilot design</button><button type="button" aria-pressed="false" data-skill="pricing">Pricing and unit economics</button></div></div><div class="skillgrp"><h3>Analytics</h3><div class="skills"><button type="button" aria-pressed="false" data-skill="python">Python</button><button type="button" aria-pressed="false" data-skill="eda">Exploratory analysis</button><button type="button" aria-pressed="false" data-skill="modeleval">Model evaluation</button><button type="button" aria-pressed="false" data-skill="llm">LLM evaluation</button><button type="button" aria-pressed="false" data-skill="linkage">Record linkage</button><span>SQL</span><span>pandas and scikit-learn</span></div></div><div class="skillgrp"><h3>Technical</h3><div class="skills"><button type="button" aria-pressed="false" data-skill="flask">Flask and REST APIs</button><button type="button" aria-pressed="false" data-skill="vue">Vue.js</button><button type="button" aria-pressed="false" data-skill="vue">Redis</button><span>C, C++, Java</span><span>PostgreSQL</span><span>PyTorch</span></div></div><div class="skillgrp"><h3>Tools</h3><div class="skills"><button type="button" aria-pressed="false" data-skill="gemini">Gemini API</button><button type="button" aria-pressed="false" data-skill="figma">Figma</button><button type="button" aria-pressed="false" data-skill="figma">Jira</button><button type="button" aria-pressed="false" data-skill="excel">Excel and Google Sheets</button><span>GitHub</span></div></div><p class="lede" style="margin-top:14px;font-size:.92rem">Plain chips are skills from my coursework and earlier builds, without a project on this page.</p>
+  <div class="used" id="used" aria-live="polite"><p>Pick a skill above.</p></div>
+</div></section>
 
+<section class="block" id="about"><div class="wrap">
+  <div class="abgrid">
+    <div class="abtext">
+      <h2 class="sec">About me</h2>
+      <p>I am currently pursuing an M.Tech in Product Design &amp; Management at IIIT Hyderabad. Before this, I completed my B.S. in Data Science &amp; Applications from IIT Madras.</p>
+      <p>My academic background is primarily in data, technology, programming, machine learning, software development, data analysis, and business analytics. I enjoy coding and solving problems, but over time I became interested not only in how a technical solution is built, but also in questions like:</p>
+      <ul class="qs"><li>Who are we building for?</li><li>What problem are we actually solving?</li><li>What makes a product useful?</li><li>How can technology and design work together?</li></ul>
+      <p>This curiosity is what led me toward Product Design &amp; Management. I am currently exploring the intersection of technology, data, product design, and people.</p>
     </div>
-  </header>
+    <div class="side">
+      <h3>Education</h3>
+      <ul class="edu"><li><h4>MTech, Product Design and Management</h4><span class="w">IIIT Hyderabad</span><span class="d">July 2026 to present</span><p>CGPA 8.3. Coursework: Business Fundamentals, Design Thinking, AI for Product Managers, Product Management, Software System Design, Market Research.</p></li><li><h4>BS, Data Science and Applications</h4><span class="w">IIT Madras</span><span class="d">December 2020 to September 2024</span><p>GPA 8.04. Highest grade (S) in Business Analytics, Managerial Economics, Mathematics for Data Science and Modern Application Development.</p></li><li><h4>Schooling</h4><span class="w">CBSE, Delhi</span><p>Intermediate: 80.4%. Matriculation: 10/10 CPI.</p></li></ul>
+      <h3>Exams</h3>
+      <ul class="ach"><li><span class="ach-mark">AIR 4687</span><span>GATE DA 2025</span></li><li><span class="ach-mark">98.22 percentile</span><span>MAT, September 2025</span></li><li><span class="ach-mark">93.98 percentile</span><span>LRDI section, CAT 2025</span></li><li><span class="ach-mark">219</span><span>NMAT 2025</span></li><li><span class="ach-mark">88.97 percentile</span><span>SNAP 2025</span></li></ul>
+      <p class="achnote">Also: Foundation Level course in Programming and Data Science (IIT Madras). Participated in the IBM Zurich and Shooting Stars Foundation Datathon, and in Capture the Flag and Reverse Coding at Shaastra, IIT Madras.</p>
+    </div>
+  </div>
+</div></section>
 
-  <main>
+<section class="block" id="experience"><div class="wrap">
+  <div class="sechead"><h2 class="sec">Experience and leadership</h2></div>
+  <ul class="xp"><li><div class="row1"><h3>Teaching Assistant, Modern Application Development</h3><span class="d">Spring 2023</span></div><p class="org">IIT Madras</p><ul><li>Worked with a batch of 40 students.</li><li>Conducted programming sessions.</li><li>Organised doubt-solving sessions.</li><li>Addressed course-related queries.</li><li>Prepared mock tests and solutions.</li></ul></li><li><div class="row1"><h3>Mentor, Modern Application Development</h3><span class="d">Fall 2022</span></div><p class="org">IIT Madras</p><ul><li>Mentored a batch of 21 students.</li><li>Conducted doubt-clearing sessions.</li><li>Helped manage weekly assignments.</li></ul></li><li><div class="row1"><h3>Group Leader, Bandipur Group</h3><span class="d">Fall 2022</span></div><p class="org">IIT Madras</p><ul><li>Organised introductory and discussion sessions.</li><li>Served as a point of contact for operational and programme-related queries.</li><li>Worked with approximately 60 students.</li></ul></li></ul>
+</div></section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="section">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;01</p>
-        <h2>About Me</h2>
-        <hr class="rule">
+<section class="block" id="beyond"><div class="wrap">
+  <div class="sechead"><h2 class="sec">Beyond work</h2><p class="lede">I notice little things, like making things, and enjoy watching them grow. Tap a photo to see it larger.</p></div>
+  <ul class="hob"><li><b>Puzzles and Sudoku</b><span>Problems that need patience and logic. I go back to them for the same reason I enjoy debugging.</span></li><li><b>Sketching</b><span>A creative break from analytical work, and a different way of thinking with my hands.</span></li><li><b>Reading</b><span>Across subjects. One of the simplest ways to keep learning something new.</span></li><li><b>Gardening</b><span>It taught me to appreciate patience and gradual progress. Not everything grows on your schedule.</span></li><li><b>Photography</b><span>It makes me pay attention to details and perspectives I would otherwise walk past.</span></li><li><b>Journaling</b><span>A space to record thoughts, ideas, experiences and reflections as they happen.</span></li></ul>
+  <div class="gal" id="gal"><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="0" aria-label="Open photo: A lake with boats, wooded hills behind"><img src="images/photo1.jpeg" alt="A lake with boats, wooded hills behind" loading="lazy"></button></figure><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="1" aria-label="Open photo: Garden steps and green lawns on a hillside"><img src="images/photo2.jpeg" alt="Garden steps and green lawns on a hillside" loading="lazy"></button></figure><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="2" aria-label="Open photo: Sunrise over the sea, two people walking on the beach"><img src="images/photo3.jpeg" alt="Sunrise over the sea, two people walking on the beach" loading="lazy"></button></figure><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="3" aria-label="Open photo: Glass office towers against a cloudy sky"><img src="images/photo4.jpeg" alt="Glass office towers against a cloudy sky" loading="lazy"></button></figure><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="4" aria-label="Open photo: A long beach seen from above"><img src="images/photo5.jpeg" alt="A long beach seen from above" loading="lazy"></button></figure><figure><span class="tape" aria-hidden="true"></span><button type="button" data-i="5" aria-label="Open photo: A photo from campus"><img src="images/photo6.jpeg" alt="A photo from campus" loading="lazy"></button></figure></div>
+</div></section>
 
-        <div class="content-block">
-          <p>I am currently pursuing an M.Tech in Product Design &amp; Management at IIIT Hyderabad. Before this, I completed my B.S. in Data Science &amp; Applications from IIT Madras.</p>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>If you are hiring a product intern, I would like to hear what your team is stuck on.</h2>
+  <p>The fastest way to reach me is email.</p>
+  <div class="row">
+    <button type="button" class="pill solid" id="copymail" data-mail="shaifalivashistha@gmail.com">Copy my email</button>
+    <a class="pill" href="mailto:shaifalivashistha@gmail.com">Write to me</a>
+    <a class="pill todo" href="https://www.linkedin.com/in/REPLACE-ME">LinkedIn</a>
+    <a class="pill" href="https://github.com/shaifalivashistha">GitHub</a>
+    <a class="pill todo" href="resume.pdf">Resume (PDF)</a>
+  </div>
+  <p class="copied" id="copied" role="status">shaifalivashistha@gmail.com</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>These are course and competition projects, shown as what they are. Findings and hypotheses are kept apart. AI tools were used for research, wording and prototype code in some of them, and declared where a competition asked. <span class="todo">[Edit to match what you actually used.]</span></p></div></footer>
+<dialog id="lb" aria-label="Photo viewer"><div class="in2"><button type="button" class="x" id="lbx">Close</button><img id="lbimg" alt=""><p id="lbcap"></p><div class="ctl2"><button type="button" id="lbp">Previous</button><button type="button" id="lbn">Next</button></div></div></dialog>
+<div id="draftbar" role="status" hidden>Draft: <b>0</b> placeholders left, highlighted in pink. This bar disappears when none are left.</div>
 
-          <p>My academic background is primarily in data, technology, programming, machine learning, software development, data analysis, and business analytics. I enjoy coding and solving problems — but over time, I became interested not only in how a technical solution is built, but also in questions like:</p>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+document.documentElement.classList.add('js');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tiles=$$('.tile'),panels=$$('.case');
 
-          <ul class="question-list">
-            <li>Who are we building for?</li>
-            <li>What problem are we actually solving?</li>
-            <li>What makes a product useful?</li>
-            <li>How can technology and design work together?</li>
-          </ul>
+/* ---------- case study tabs ---------- */
+function select(id,scroll,quiet){
+  var ok=false;
+  tiles.forEach(function(t){var on=t.dataset.case===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on)ok=true;});
+  if(!ok)return;
+  panels.forEach(function(p){p.hidden=p.id!==id;});
+  var p=document.getElementById(id);
+  $$('.in',p).forEach(function(e){e.classList.remove('in')});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){$$('figure.bars',p).forEach(function(f){f.classList.add('in')});});});
+  if(!quiet){try{history.replaceState(null,'','#'+id);}catch(e){}}
+  if(scroll){p.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+  spy();
+}
+tiles.forEach(function(t,i){
+  t.addEventListener('click',function(){select(t.dataset.case,true)});
+  t.addEventListener('keydown',function(e){
+    var j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tiles.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tiles.length)%tiles.length;
+    if(j!==null){e.preventDefault();tiles[j].focus();select(tiles[j].dataset.case,false);}
+  });
+});
+var first=tiles.length?tiles[0].dataset.case:null;
+function fromHash(){var h=location.hash.slice(1);var t=tiles.filter(function(x){return x.dataset.case===h})[0];if(t){select(h,true);return true}return false}
+if(!fromHash()&&first)select(first,false,true);
+window.addEventListener('hashchange',fromHash);
 
-          <p>This curiosity is what led me toward Product Design &amp; Management. I'm currently exploring the intersection of technology, data, product design, and people.</p>
+/* ---------- TOC scrollspy ---------- */
+function spy(){
+  var p=panels.filter(function(x){return !x.hidden})[0];if(!p)return;
+  var secs=$$('.spec section',p),links=$$('.toc a',p),cur=0,y=window.innerHeight*0.32;
+  secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+var tick=false;
+window.addEventListener('scroll',function(){
+  if(!tick){tick=true;requestAnimationFrame(function(){tick=false;spy();progress();navspy();});}
+},{passive:true});
+function progress(){var h=document.documentElement.scrollHeight-window.innerHeight;$('#progress').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';}
+function navspy(){
+  var ids=['work','other','toolkit','about','experience','beyond','contact'],cur=null,y=window.innerHeight*0.4;
+  ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<y)cur=id;});
+  $$('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur&&!a.classList.contains('cta'));});
+}
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(e){
+  var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+});});
 
-          <p class="trait-line">Curious &middot; Analytical &middot; Creative &middot; Interested in technology &amp; product design &middot; Enjoys problem solving &middot; Enjoys learning and experimenting</p>
-        </div>
-      </div>
-    </section>
+/* ---------- ledger ---------- */
+var rows=$$('#ledger li');
+rows.forEach(function(li){
+  var b=$('.lrow',li);
+  b.addEventListener('click',function(){var on=li.classList.toggle('is-cut');b.setAttribute('aria-expanded',on);$('.prod i',b).textContent=on?'crossed out':'tap to cross out';});
+});
+rows.forEach(function(li){li.classList.remove('is-cut');$('.lrow',li).setAttribute('aria-expanded','false');});
+setTimeout(function(){if(rows[0]){rows[0].classList.add('is-cut');$('.lrow',rows[0]).setAttribute('aria-expanded','true');$('.prod i',rows[0]).textContent='crossed out';}},reduce?0:700);
 
-    <!-- ============ EDUCATION ============ -->
-    <section id="education" class="section section-alt">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;02</p>
-        <h2>Education</h2>
-        <hr class="rule">
+/* ---------- other projects filter ---------- */
+$$('.filters button').forEach(function(b){b.addEventListener('click',function(){
+  $$('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  var f=b.dataset.f;$$('#projgrid .proj').forEach(function(p){p.hidden=!(f==='all'||p.dataset.kind===f)});
+});});
 
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-head">
-              <h3>M.Tech in Product Design &amp; Management</h3>
-              <span class="entry-date">2026 &ndash; Present</span>
-            </div>
-            <p class="entry-org">IIIT Hyderabad</p>
-          </article>
+/* ---------- skills map ---------- */
+var SK={"interviews": [["duckpad", "DuckPad"], ["aagman", "Aagman"], ["deadline-radar", "Deadline Radar"], ["carebridge", "CareBridge 2.0"]], "surveys": [["duckpad", "DuckPad"], ["weinfluence", "WeInfluence"], ["mess-market", "Mess Market (survey designed)"]], "personas": [["duckpad", "DuckPad"], ["deadline-radar", "Deadline Radar"]], "kano": [["mess-market", "Mess Market (survey designed)"]], "comp": [["weinfluence", "WeInfluence"], ["aagman", "Aagman"]], "market": [["weinfluence", "WeInfluence"], ["carebridge", "CareBridge 2.0"]], "prd": [["deadline-radar", "Deadline Radar"]], "mvp": [["deadline-radar", "Deadline Radar"], ["duckpad", "DuckPad"], ["weinfluence", "WeInfluence"], ["carebridge", "CareBridge 2.0"]], "metrics": [["weinfluence", "WeInfluence"], ["follow-up-assurance", "Follow-Up Assurance"], ["deadline-radar", "Deadline Radar"]], "pilot": [["follow-up-assurance", "Follow-Up Assurance"], ["aagman", "Aagman"], ["carebridge", "CareBridge 2.0"], ["weinfluence", "WeInfluence"]], "pricing": [["weinfluence", "WeInfluence"]], "python": [["deadline-radar", "Deadline Radar"], ["follow-up-assurance", "Follow-Up Assurance"]], "eda": [["follow-up-assurance", "Follow-Up Assurance"], ["mess-market", "Mess Market"]], "modeleval": [["follow-up-assurance", "Follow-Up Assurance"], ["deadline-radar", "Deadline Radar"]], "llm": [["deadline-radar", "Deadline Radar"]], "linkage": [["follow-up-assurance", "Follow-Up Assurance"]], "flask": [["mentorship", "Mentorship platform"], ["earlier", "Earlier builds"]], "vue": [["earlier", "Earlier builds"]], "figma": [["mentorship", "Mentorship platform"]], "gemini": [["deadline-radar", "Deadline Radar"]], "excel": [["weinfluence", "WeInfluence"]]};
+$$('.skills button').forEach(function(b){b.addEventListener('click',function(){
+  var on=b.getAttribute('aria-pressed')==='true';
+  $$('.skills button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+  var box=$('#used');
+  if(on){box.innerHTML='<p>Pick a skill above.</p>';return;}
+  b.setAttribute('aria-pressed','true');
+  var d=SK[b.dataset.skill];
+  box.innerHTML='<p><b>'+b.textContent+'</b>: where I used it</p><ul>'+d.map(function(x){return '<li><a href="#'+x[0]+'" data-go="'+x[0]+'">'+x[1]+'</a></li>'}).join('')+'</ul>';
+  $$('a',box).forEach(function(a){a.addEventListener('click',function(e){
+    var id=a.dataset.go,t=document.getElementById(id);
+    if(tiles.some(function(x){return x.dataset.case===id})){e.preventDefault();select(id,true);}
+    else if(t){e.preventDefault();var f=$('.filters button[data-f="all"]');f&&f.click();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});t.classList.add('hl');setTimeout(function(){t.classList.remove('hl')},1800);}
+  });});
+});});
 
-          <article class="entry">
-            <div class="entry-head">
-              <h3>B.S. in Data Science &amp; Applications</h3>
-              <span class="entry-date">2020 &ndash; 2024</span>
-            </div>
-            <p class="entry-org">IIT Madras &middot; GPA: 8.04 / 10</p>
-          </article>
+/* ---------- copy email ---------- */
+var cm=$('#copymail');
+if(cm)cm.addEventListener('click',function(){
+  var m=cm.dataset.mail,out=$('#copied');
+  function done(){out.textContent='Copied: '+m;cm.textContent='Copied';setTimeout(function(){cm.textContent='Copy my email'},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(done,function(){out.textContent='Select and copy: '+m;});}
+  else{out.textContent='Select and copy: '+m;}
+});
 
-          <article class="entry">
-            <div class="entry-head">
-              <h3>Schooling</h3>
-              <span class="entry-date">CBSE, Delhi</span>
-            </div>
-            <p class="entry-org">Intermediate: 80.4% &middot; Matriculation: 10/10 CPI</p>
-          </article>
-        </div>
-      </div>
-    </section>
+/* ---------- demo: Deadline Radar ---------- */
+(function(){
+  var root=$('[data-demo="radar"]');if(!root)return;
+  var M=[
+    {w:'Aarav',t:'Tue 10 Nov, 9:02 PM',x:'PM assignment 2 submission kal hai, don’t forget',k:'deadline'},
+    {w:'Riya',t:'Tue 10 Nov, 9:15 PM',x:'is the DT quiz shifted to the 24th?? someone said',k:'rumour'},
+    {w:'Meera (TA)',t:'Wed 11 Nov, 10:30 AM',x:'Extension for PM assignment 2: now due Fri 13 Nov, 5 PM',k:'change'},
+    {w:'Karan',t:'Wed 11 Nov, 11:02 AM',x:'same lol',k:'chatter'},
+    {w:'Aarav',t:'Thu 12 Nov, 8:00 PM',x:'BF class kal room 301 mein hogi, not 105',k:'change'}
+  ];
+  var n=0,mode='radar',timer=null;
+  var ul=$('.chat',root),cal=$('.cal',root),rev=$('.rev',root);
+  ul.innerHTML=M.map(function(m,i){return '<li data-i="'+i+'"><span class="who">'+m.w+', '+m.t+'</span>'+m.x+'<span class="tag"></span></li>'}).join('');
+  function tag(i){
+    var m=M[i],el=$('li[data-i="'+i+'"] .tag',ul),c='',tx='';
+    if(m.k==='deadline'){tx='Deadline'}
+    if(m.k==='rumour'){if(mode==='radar'){tx='Rumour: needs review';c='rumour'}else{tx='Deadline';}}
+    if(m.k==='change'){tx='Change'}
+    if(m.k==='chatter'){tx='Ignored';c='ign'}
+    el.textContent=tx;el.className='tag '+c;
+  }
+  function ev(o){return '<div class="ev'+(o.cls?' '+o.cls:'')+'"><b>'+o.title+'</b><span class="ln">'+o.line+'</span>'+(o.sm?'<span class="sm">'+o.sm+'</span>':'')+(o.flag?'<br><span class="flag">'+o.flag+'</span>':'')+'</div>'}
+  function render(){
+    $$('li',ul).forEach(function(li,i){li.classList.toggle('done',i<n);if(i<n)tag(i);});
+    var C=[],R=[],r=mode==='radar';
+    if(n>=1){C.push(r?{title:'PM: Assignment 2 submission',line:'Wed 11 Nov, time not stated',sm:'“kal” worked out from the message date'}:{title:'Assignment submission',line:'Wed 11 Nov, 11:59 PM',cls:'bad',flag:'Time was never stated. It was invented.'});}
+    if(n>=2){if(r){R.push({title:'DT quiz on Tue 24 Nov?',line:'Asked as a question, no source',sm:'Not added to the calendar. A person decides.',cls:'warn'});}else{C.push({title:'Quiz',line:'Tue 24 Nov, 11:59 PM',cls:'bad',flag:'A rumour was added as fact.'});}}
+    if(n>=3){var e=C[0];
+      if(r){e.line='<s>Wed 11 Nov</s> Fri 13 Nov, 5:00 PM';e.sm='Changed by Meera (TA), whose message outranks a classmate’s';}
+      else{e.line='<s>Wed 11 Nov</s> Fri 13 Nov, 5:00 PM';e.cls='';e.flag='';}}
+    if(n>=5){C.push(r?{title:'BF class',line:'Fri 13 Nov, room 301 (was 105)',sm:'“kal” worked out from Thu 12 Nov'}:{title:'BF class',line:'Fri 13 Nov, 11:59 PM',cls:'bad',flag:'Time was never stated. It was invented.'});}
+    cal.innerHTML=C.length?C.map(ev).join(''):'<p class="empty">Nothing yet. Press Next message.</p>';
+    rev.innerHTML=R.length?R.map(ev).join(''):'<p class="empty">'+(r?'Nothing waiting.':'The model-alone mode has no review list.')+'</p>';
+    $('.nx',root).disabled=n>=M.length;$('.all',root).disabled=n>=M.length;
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  $('.nx',root).addEventListener('click',function(){stop();if(n<M.length){n++;render()}});
+  $('.all',root).addEventListener('click',function(){stop();if(reduce){n=M.length;render();return}timer=setInterval(function(){if(n<M.length){n++;render()}else stop()},700);});
+  $('.rs',root).addEventListener('click',function(){stop();n=0;render()});
+  $$('.seg button',root).forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;$$('.seg button',root).forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
+  render();
+})();
 
-    <!-- ============ INTERESTS ============ -->
-    <section id="interests" class="section">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;03</p>
-        <h2>Interests</h2>
-        <hr class="rule">
+/* ---------- demo: DuckPad ---------- */
+(function(){
+  var root=$('[data-demo="duck"]');if(!root)return;
+  var P={goal:'What are you trying to do? Say it in one line.',stuck:'Where exactly does it stop making sense?',tried:'What is the smallest thing you have already tried?',guess:'If you had to guess, what would you try next?'};
+  var bub=$('.bubble',root),pass=$('.pass',root),sent=$('.sent',root),fields=$$('textarea',root);
+  function check(){
+    var f=fields.filter(function(x){return x.value.trim().length>2}).length;
+    if(f>=3){bub.textContent='Sometimes writing it out is the answer. Still stuck? You now have a question someone can answer in one reply.';pass.hidden=false;}
+    else{pass.hidden=true;sent.textContent='';}
+  }
+  fields.forEach(function(t){
+    t.addEventListener('focus',function(){bub.textContent=P[t.dataset.p]});
+    t.addEventListener('input',check);
+  });
+  $$('.pass button',root).forEach(function(b){b.addEventListener('click',function(){
+    sent.textContent='Posted under a duck nickname to '+b.dataset.to+'. They see your page, not your name.';
+  })});
+})();
 
-        <div class="card-grid">
-          <article class="card">
-            <h3>Coding &amp; Technology</h3>
-            <p>I enjoy coding because it lets me turn ideas into tangible things. I like experimenting, debugging, and building applications.</p>
-          </article>
+/* ---------- demo: Follow-Up Assurance ---------- */
+(function(){
+  var root=$('[data-demo="fua"]');if(!root)return;
+  var d=$('.dots',root),html='';
+  for(var i=0;i<100;i++){html+='<i class="'+(i<28?'lost med':i<48?'lost':'ok')+'"></i>';}
+  d.innerHTML=html;
+  var caps={all:'Each dot is about 1 in 100 teleconsultation episodes. Every one was marked “completed” on the day of the call.',lost:'48.1% of 4,132 labelled episodes were lost to follow-up on at least one required step after the call (shown here as 48 of 100 dots).',med:'59% of the lost episodes stalled at the first step: collecting medicine (the dark dots, about 28 of 100). When medicine was out of stock, 77% were lost, against 38% when it was dispensed.'};
+  var cap=$('.dcap',root);
+  $$('.seg button',root).forEach(function(b){b.addEventListener('click',function(){
+    $$('.seg button',root).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    d.className='dots'+(b.dataset.f==='all'?'':' f-'+b.dataset.f);cap.textContent=caps[b.dataset.f];
+  })});
+  cap.textContent=caps.all;
+  var Q=[
+    {n:'Patient A',s:.82,f:['14 km from the facility','3 steps due after the call','Medicine out of stock']},
+    {n:'Patient B',s:.71,f:['9 km from the facility','3 steps due after the call','Medicine in stock']},
+    {n:'Patient C',s:.64,f:['6 km from the facility','2 steps due after the call','Medicine out of stock']},
+    {n:'Patient D',s:.41,f:['3 km from the facility','1 step due after the call','Medicine in stock']},
+    {n:'Patient E',s:.33,f:['1 km from the facility','1 step due after the call','Medicine in stock']}
+  ];
+  function act(s){return s>=.75?['CHO home visit within 48 hours, with a stock check first','Tier: visit']:s>=.6?['ASHA phone call and a scheduled visit','Tier: call']:['Routine reminder','Tier: reminder']}
+  var ql=$('.qlist',root),wy=$('.why2',root);
+  ql.innerHTML=Q.map(function(q,i){return '<li><button type="button" aria-pressed="'+(i===0)+'" data-i="'+i+'"><span>'+q.n+'</span><span class="sc">'+q.s.toFixed(2)+'</span><span class="tier">'+act(q.s)[1]+'</span></button></li>'}).join('');
+  function show(i){var q=Q[i];wy.innerHTML='<b>'+q.n+'</b><ul>'+q.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="act">'+act(q.s)[0]+'</p>';
+    $$('button',ql).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});}
+  $$('button',ql).forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
+  show(0);
+})();
 
-          <article class="card">
-            <h3>Product Design</h3>
-            <p>I'm interested in understanding users, identifying problems, and designing products that are genuinely useful.</p>
-          </article>
+/* ---------- demo: WeInfluence ---------- */
+(function(){
+  var root=$('[data-demo="wi"]');if(!root)return;
+  var S=[
+    ['Join and verify','Creators and brands sign up and are verified.','none'],
+    ['Brief and discover','The brand posts a brief.','none'],
+    ['Apply and shortlist','Creators apply. The brand shortlists on fit, never on who paid for placement.','none'],
+    ['Agree and fund','Both accept a written agreement. The brand funds the deal before any work starts.','held'],
+    ['Deliver','The creator posts drafts and proof of posting. Revisions follow the agreement.','held'],
+    ['Approve and pay','The brand approves and the money is released to the creator.','paid'],
+    ['Rate and repeat','Both sides rate the deal and can rebook. Planned for Phase 2.','paid']
+  ];
+  var cur=3,bs=$('.steps7',root),info=$('.stepinfo',root),mo=$('.money',root);
+  bs.innerHTML=S.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+(i+1)+'. '+s[0]+'</button>'}).join('');
+  function st(i){cur=i;$$('button',bs).forEach(function(b,j){b.setAttribute('aria-pressed',j===i);b.classList.toggle('past',j<i)});
+    info.innerHTML='<b>'+(i+1)+'. '+S[i][0]+'</b>'+S[i][1];
+    var s=S[i][2];mo.innerHTML='<span class="p'+(s==='none'?' on':'')+'">Not funded</span><span class="p'+(s==='held'?' on':'')+'">Funded, held by a payment partner</span><span class="p'+(s==='paid'?' on':'')+'">Released to the creator</span>';}
+  $$('button',bs).forEach(function(b){b.addEventListener('click',function(){st(+b.dataset.i)})});
+  st(0);
+  var v=$('#wi-v',root),a=$('#wi-a',root),r=$('#wi-r',root);
+  function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
+  function calc(){
+    var V=+v.value,A=+a.value/100,rate=r.checked?.05:.10;
+    $('#wi-vo',root).textContent=inr(V);$('#wi-ao',root).textContent=Math.round(A*100)+'%';
+    $('#o-fee',root).textContent=inr(V*rate);$('#o-brand',root).textContent=inr(V+V*rate);$('#o-ag',root).textContent=inr(V*A);
+    $('#o-fl',root).textContent='Fee ('+(rate*100)+'%)';$('#o-agl',root).textContent='Agency commission ('+Math.round(A*100)+'%)';
+  }
+  [v,a,r].forEach(function(x){x.addEventListener('input',calc)});calc();
+})();
 
-          <article class="card">
-            <h3>Data &amp; AI</h3>
-            <p>My academic background introduced me to machine learning, AI, data analysis, and predictive modelling.</p>
-          </article>
 
-          <article class="card">
-            <h3>Problem Solving</h3>
-            <p>I enjoy solving programming problems, data problems, product problems, puzzles, and Sudoku.</p>
-          </article>
+/* ---------- photo viewer ---------- */
+(function(){
+  var dlg=document.getElementById('lb');if(!dlg||!dlg.showModal)return;
+  var btns=$$('#gal button'),cur=0,img=$('#lbimg'),cap=$('#lbcap');
+  function show(i){cur=(i+btns.length)%btns.length;var im=$('img',btns[cur]);img.src=im.currentSrc||im.src;img.alt=im.alt;cap.textContent=im.alt;}
+  btns.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();})});
+  $('#lbx').addEventListener('click',function(){dlg.close()});
+  $('#lbp').addEventListener('click',function(){show(cur-1)});
+  $('#lbn').addEventListener('click',function(){show(cur+1)});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+})();
 
-          <article class="card">
-            <h3>Visual Thinking</h3>
-            <p>Sketching, photography, and art give me a creative and visual way of thinking.</p>
-          </article>
-        </div>
-
-        <!-- Technical skills, grouped here since they support the interests above -->
-        <div class="skills-block">
-          <h3 class="skills-heading">Toolkit</h3>
-
-          <div class="skills-group">
-            <p class="skills-label">Languages</p>
-            <ul class="tag-list">
-              <li>Python</li><li>C/C++</li><li>Java</li><li>SQL</li><li>Vue.js</li><li>MATLAB</li><li>Bash</li>
-            </ul>
-          </div>
-
-          <div class="skills-group">
-            <p class="skills-label">Technologies &amp; Tools</p>
-            <ul class="tag-list">
-              <li>Flask</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>Scikit-learn</li><li>PostgreSQL</li><li>SQLite</li><li>Redis</li><li>GitHub</li><li>Figma</li><li>Excel</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section id="experience" class="section section-alt">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;04</p>
-        <h2>Experience</h2>
-        <hr class="rule">
-
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-head">
-              <h3>Teaching Assistant &mdash; Modern Application Development</h3>
-              <span class="entry-date">Spring 2023</span>
-            </div>
-            <p class="entry-org">IIT Madras</p>
-            <ul class="entry-bullets">
-              <li>Worked with a batch of 40 students.</li>
-              <li>Conducted programming sessions.</li>
-              <li>Organized doubt-solving sessions.</li>
-              <li>Addressed course-related queries.</li>
-              <li>Prepared mock tests and solutions.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-head">
-              <h3>Mentor &mdash; Modern Application Development</h3>
-              <span class="entry-date">Fall 2022</span>
-            </div>
-            <p class="entry-org">IIT Madras</p>
-            <ul class="entry-bullets">
-              <li>Mentored a batch of 21 students.</li>
-              <li>Conducted doubt-clearing sessions.</li>
-              <li>Helped manage weekly assignments.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-head">
-              <h3>Group Leader &mdash; Bandipur Group</h3>
-              <span class="entry-date">Fall 2022</span>
-            </div>
-            <p class="entry-org">IIT Madras</p>
-            <ul class="entry-bullets">
-              <li>Organized introductory and discussion sessions.</li>
-              <li>Served as a point of contact for operational and programme-related queries.</li>
-              <li>Worked with approximately 60 students.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="section">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;05</p>
-        <h2>Projects</h2>
-        <hr class="rule">
-
-        <div class="entry-list">
-          <article class="entry">
-            <h3>Mentorship Platform</h3>
-            <p class="entry-org">A mentorship platform designed for IIT Madras BS students.</p>
-            <p>Worked on understanding user requirements through user interviews, building wireframes and UI design, and developing the platform with Flask and REST APIs following an agile approach.</p>
-            <ul class="tag-list">
-              <li>Flask</li><li>REST APIs</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Jinja2</li><li>Figma</li><li>Jira</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <h3>Kanban To-Do Application</h3>
-            <p class="entry-org">A task-management web application.</p>
-            <p>Built features for task management, deadline tracking, reminder emails, and monthly statistical reports.</p>
-            <ul class="tag-list">
-              <li>Flask</li><li>SQLite</li><li>Vue.js</li><li>Celery</li><li>Redis</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <h3>Strategic Decision Making &amp; Reinforcement Learning</h3>
-            <p>Explored Multi-Armed Bandits, &epsilon;-greedy, UCB, Q-Learning, and SARSA. Designed a reward-driven environment where an agent interacts with its surroundings and learns to make decisions.</p>
-          </article>
-
-          <article class="entry">
-            <h3>Data &amp; Business Analysis</h3>
-            <p>Worked on projects involving financial analysis, e-commerce trends, sales data, and inventory data — using data visualization to surface business insights.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HOBBIES ============ -->
-    <section id="hobbies" class="section section-alt">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;06</p>
-        <h2>Hobbies</h2>
-        <hr class="rule">
-
-        <div class="card-grid">
-          <article class="card">
-            <h3>Puzzle Solving &amp; Sudoku</h3>
-            <p>I like problems that need patience and logical thinking, so I go back to puzzles and Sudoku often — for the same reason I enjoy debugging.</p>
-          </article>
-
-          <article class="card">
-            <h3>Art &amp; Sketching</h3>
-            <p>Sketching gives me a creative break from analytical and technical work. It's a different way of thinking with my hands.</p>
-          </article>
-
-          <article class="card">
-            <h3>Reading</h3>
-            <p>I like reading across subjects — it's one of the simplest ways to keep learning something new.</p>
-          </article>
-
-          <article class="card">
-            <h3>Gardening</h3>
-            <p>Gardening has taught me to appreciate patience and gradual progress. Not everything grows on your schedule.</p>
-          </article>
-
-          <article class="card">
-            <h3>Photography</h3>
-            <p>Photography makes me pay attention to details and perspectives I'd otherwise walk past.</p>
-          </article>
-
-          <article class="card">
-            <h3>Journaling</h3>
-            <p>Journaling gives me a space to record thoughts, ideas, experiences, and reflections as they happen.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section id="gallery" class="section">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;07</p>
-        <h2>Picture Gallery</h2>
-        <hr class="rule">
-        <p class="section-note">A few sketches and photographs — replace the placeholder files in the <code>images/</code> folder with your own.</p>
-
-        <div class="gallery-grid">
-
-          <!-- Replace images/photo1.jpeg with one of your sketches -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo1.jpeg" alt="Sketch by Shaifali Vashistha">
-          </figure>
-
-          <!-- Replace images/photo2.jpeg with one of your photographs -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo2.jpeg" alt="Photograph by Shaifali Vashistha">
-          </figure>
-
-          <!-- Replace images/photo3.jpeg with a photo from your garden -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo3.jpeg" alt="A photo from the garden">
-          </figure>
-
-          <!-- Replace images/photo4.jpeg with another photograph -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo4.jpeg" alt="Photograph by Shaifali Vashistha">
-          </figure>
-
-          <!-- Replace images/photo5.jpeg with another sketch -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo5.jpeg" alt="Sketch by Shaifali Vashistha">
-          </figure>
-
-          <!-- Replace images/photo6.jpeg with a photo from campus -->
-          <figure class="gallery-item">
-            <span class="tape" aria-hidden="true"></span>
-            <img src="images/photo6.jpeg" alt="A photo from campus">
-          </figure>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ACHIEVEMENTS ============ -->
-    <section id="achievements" class="section section-alt">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;08</p>
-        <h2>Achievements</h2>
-        <hr class="rule">
-
-        <ul class="achievement-list">
-          <li><span class="ach-mark">AIR 4687</span> &mdash; GATE DA 2025</li>
-          <li><span class="ach-mark">98.22 percentile</span> &mdash; MAT, September 2025</li>
-          <li><span class="ach-mark">93.98 percentile</span> in LRDI &mdash; CAT 2025</li>
-          <li><span class="ach-mark">219</span> &mdash; NMAT 2025</li>
-          <li><span class="ach-mark">88.97 percentile</span> &mdash; SNAP 2025</li>
-          <li>B.S. in Data Science &amp; Applications, IIT Madras</li>
-          <li>Foundation Level Course in Programming &amp; Data Science, IIT Madras</li>
-          <li>Participated in the IBM Zurich &amp; Shooting Stars Foundation Datathon</li>
-          <li>Participated in Capture the Flag at Shaastra, IIT Madras</li>
-          <li>Participated in Reverse Coding at Shaastra, IIT Madras</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ A LITTLE MORE ABOUT ME ============ -->
-    <section id="more-about-me" class="section">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;09</p>
-        <h2>A Little More About Me</h2>
-        <hr class="rule">
-
-        <ul class="statement-list">
-          <li>I enjoy things that make me think.</li>
-          <li>I like making things.</li>
-          <li>I enjoy watching things grow.</li>
-          <li>I notice little things.</li>
-          <li>I like documenting things.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section section-alt">
-      <div class="section-inner">
-        <p class="eyebrow">N&deg;10</p>
-        <h2>Contact</h2>
-        <hr class="rule">
-
-        <!-- Replace the placeholders below with your real contact details -->
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Email</span>
-            <a href="mailto:REPLACE_WITH_EMAIL">[ADD YOUR EMAIL]</a>
-          </li>
-          <li>
-            <span class="contact-label">GitHub</span>
-            <a href="#">[ADD GITHUB LINK]</a>
-          </li>
-          <li>
-            <span class="contact-label">LinkedIn</span>
-            <a href="#">[ADD LINKEDIN LINK]</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <p>Shaifali Vashistha &middot; Built with HTML &amp; CSS</p>
-  </footer>
-
+/* ---------- draft bar + init ---------- */
+var n=document.querySelectorAll('.todo').length,bar=$('#draftbar');
+if(bar&&n){bar.hidden=false;$('b',bar).textContent=n;}
+progress();navspy();spy();
+})();
+</script>
 </body>
 </html>
